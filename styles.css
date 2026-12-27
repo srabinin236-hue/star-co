@@ -207,6 +207,26 @@ a {
   width: 100%;
 }
 
+.nav__link--cta {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 199, 0, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 199, 0, 0.08);
+  color: var(--accent-yellow);
+  font-weight: 600;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.nav__link--cta::after {
+  display: none;
+}
+
+.nav__link--cta:hover {
+  color: var(--text);
+  background: rgba(255, 199, 0, 0.2);
+  border-color: rgba(255, 199, 0, 0.75);
+}
+
 .header__actions {
   display: flex;
   align-items: center;
