@@ -109,6 +109,34 @@ function loadState() {
   catch { return {}; }
 }
 
+const defaultAssignments = {
+  "truck-1": { trailer: "trailer-1", driver: "Юров Андрей Васильевич" },
+  "truck-2": { trailer: "trailer-2", driver: "Замятин Олег Валентинович" },
+  "truck-3": { trailer: "trailer-3", driver: "Клюев Александр Викторович" },
+  "truck-4": { trailer: "trailer-4", driver: "Шкатов Сергей Викторович" },
+  "truck-5": { trailer: "trailer-5", driver: "Ряженов Владимир Михайлович" },
+};
+
+function seedAssignments() {
+  const seededKey = "starco-assignments-seeded-v1";
+  if (localStorage.getItem(seededKey) === "1") return;
+  if (localStorage.getItem(storageKey) === null) {
+    const state = {};
+    Object.entries(defaultAssignments).forEach(([truckId, assignment]) => {
+      state[truckId] = {
+        trailer: assignment.trailer,
+        driver: assignment.driver,
+        logist: "",
+        current: "",
+        next: "",
+        stage: "no-load",
+      };
+    });
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  }
+  localStorage.setItem(seededKey, "1");
+}
+
 function loadArchive() {
   try { return JSON.parse(localStorage.getItem(archiveKey)) || []; }
   catch { return []; }
@@ -639,6 +667,7 @@ document.getElementById("todayDate").textContent = new Date().toLocaleDateString
 
 seedLogists();
 seedDrivers();
+seedAssignments();
 renderDriverOptions();
 render();
 renderArchive();
