@@ -644,18 +644,61 @@ const defaultLogists = [
     active: true,
   },
   {
-    id: "logist-default-2",
-    name: "Логист Стар-Ко",
+    id: "logist-default-101",
+    name: "Чистякова Анастасия",
+    email: "a.chistyakova@star-co.ltd",
+    phone: "+7 919 239-16-59",
+    active: true,
+  },
+  {
+    id: "logist-default-102",
+    name: "Савельева Ирина",
+    email: "i.saveleva@star-co.ltd",
+    phone: "+7 922 844-22-97",
+    active: true,
+  },
+  {
+    id: "logist-default-103",
+    name: "Власенко Светлана",
     email: "info@star-co.ltd",
-    phone: "+7 951 554-12-38",
+    phone: "+7 932 550-95-93",
     active: true,
   },
 ];
 
 function seedLogists() {
-  if (localStorage.getItem(logistStorageKey) === null) {
-    saveLogists(defaultLogists.map((item) => ({ ...item })));
+  const migrationKey = "starco-logists-team-v2";
+  if (localStorage.getItem(migrationKey) === "1") {
+    if (localStorage.getItem(logistStorageKey) === null) {
+      saveLogists(defaultLogists.map((item) => ({ ...item })));
+    }
+    return;
   }
+
+  const existing = loadLogists();
+  const custom = Array.isArray(existing)
+    ? existing.filter((logist) => !String(logist.id || "").startsWith("logist-default-"))
+    : [];
+
+  // «Логист Стар-Ко» был временной заглушкой — его рейсы переводим на Власенко Светлану.
+  const legacyIds = new Set(["logist-default-2", "logist-default-3"]);
+  const state = loadState();
+  let stateChanged = false;
+  Object.keys(state).forEach((truckId) => {
+    const item = state[truckId] || {};
+    if (legacyIds.has(item.logist)) {
+      item.logist = "logist-default-103";
+      stateChanged = true;
+    }
+    if (legacyIds.has(item.nextLogist)) {
+      item.nextLogist = "logist-default-103";
+      stateChanged = true;
+    }
+  });
+  if (stateChanged) localStorage.setItem(storageKey, JSON.stringify(state));
+
+  saveLogists([...defaultLogists.map((item) => ({ ...item })), ...custom]);
+  localStorage.setItem(migrationKey, "1");
 }
 
 function loadLogists() {
