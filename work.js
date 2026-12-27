@@ -14,14 +14,16 @@ const trailers = [
   { id: "trailer-5", model: "SCHMITZ", type: "Штора", plate: "АХ 5450 36" },
 ];
 
-const drivers = [
-  "Юров Андрей Васильевич",
-  "Замятин Олег Валентинович",
-  "Клюев Александр Викторович",
-  "Шкатов Сергей Викторович",
-  "Ряженов Владимир Михайлович",
-  "Зубенко Сергей Владимирович",
+const defaultDrivers = [
+  { id: "driver-1", name: "Юров Андрей Васильевич", email: "yurov@star-co.ltd", phone: "+7 900 000-00-01", active: true },
+  { id: "driver-2", name: "Замятин Олег Валентинович", email: "zamyatin@star-co.ltd", phone: "+7 900 000-00-02", active: true },
+  { id: "driver-3", name: "Клюев Александр Викторович", email: "klyuev@star-co.ltd", phone: "+7 900 000-00-03", active: true },
+  { id: "driver-4", name: "Шкатов Сергей Викторович", email: "shkatov@star-co.ltd", phone: "+7 900 000-00-04", active: true },
+  { id: "driver-5", name: "Ряженов Владимир Михайлович", email: "ryazhenov@star-co.ltd", phone: "+7 900 000-00-05", active: true },
+  { id: "driver-6", name: "Зубенко Сергей Владимирович", email: "zubenko@star-co.ltd", phone: "+7 900 000-00-06", active: true },
 ];
+
+const drivers = defaultDrivers.map((driver) => driver.name);
 
 const storageKey = "starco-work-board-v1";
 const archiveKey = "starco-work-archive-v1";
@@ -43,6 +45,15 @@ const logistEmail = document.getElementById("logistEmail");
 const logistPhone = document.getElementById("logistPhone");
 const logistSubmit = document.getElementById("logistSubmit");
 const logistError = document.getElementById("logistError");
+const driverListEl = document.getElementById("driverList");
+const driverCountEl = document.getElementById("driverCount");
+const driverForm = document.getElementById("driverForm");
+const driverId = document.getElementById("driverId");
+const driverNameInput = document.getElementById("driverNameInput");
+const driverEmail = document.getElementById("driverEmail");
+const driverPhone = document.getElementById("driverPhone");
+const driverSubmit = document.getElementById("driverSubmit");
+const driverError = document.getElementById("driverError");
 
 truckOptions.innerHTML = trucks.map((truck) => `<option value="${truck.model} — ${truck.plate}"></option>`).join("");
 driverOptions.innerHTML = drivers.map((driver) => `<option value="${driver}"></option>`).join("");
@@ -272,6 +283,178 @@ document.getElementById("clearAll").addEventListener("click", () => {
   }
 });
 
+/* ---------- Водители ---------- */
+const driverStorageKey = "starco-drivers-v1";
+
+function seedDrivers() {
+  if (localStorage.getItem(driverStorageKey) === null) {
+    saveDrivers(defaultDrivers.map((item) => ({ ...item })));
+  }
+}
+
+function loadDrivers() {
+  try {
+    const list = JSON.parse(localStorage.getItem(driverStorageKey));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveDrivers(list) {
+  localStorage.setItem(driverStorageKey, JSON.stringify(list));
+}
+
+function driverNames() {
+  return loadDrivers().filter((d) => d.active !== false).map((d) => d.name);
+}
+
+function renderDriverOptions() {
+  const names = driverNames();
+  drivers.length = 0;
+  drivers.push(...names);
+  driverOptions.innerHTML = names.map((name) => `<option value="${name}"></option>`).join("");
+}
+
+function renderDrivers() {
+  if (!driverListEl) return;
+  const list = loadDrivers();
+  driverCountEl.textContent = `${list.length} ${list.length === 1 ? "ВОДИТЕЛЬ" : "ВОДИТЕЛЕЙ"}`;
+
+  if (!list.length) {
+    driverListEl.innerHTML = `<div class="logist-empty">Список водителей пуст. Добавьте первого водителя.</div>`;
+    return;
+  }
+
+  driverListEl.innerHTML = list.map((driver) => `
+    <div class="logist-item ${driver.active === false ? "logist-item--off" : ""}">
+      <div class="logist-item__main">
+        <span class="logist-item__name">${driver.name}</span>
+        <span class="logist-item__meta">
+          <a href="mailto:${driver.email}">${driver.email}</a>
+          <span class="logist-item__sep">·</span>
+          <a href="tel:${driver.phone.replace(/[^+\d]/g, "")}">${driver.phone}</a>
+          <span class="logist-item__sep">·</span>
+          <span>Категория «СЕ»</span>
+        </span>
+      </div>
+      <span class="logist-item__status">${driver.active === false ? "Не активен" : "Действующий"}</span>
+      <div class="logist-item__actions">
+        <button class="btn btn--glass btn--xs" type="button" data-edit="${driver.id}">Изменить</button>
+        <button class="btn btn--glass btn--xs" type="button" data-toggle="${driver.id}">${driver.active === false ? "Вернуть" : "Отключить"}</button>
+        <button class="btn btn--glass btn--xs" type="button" data-remove="${driver.id}">Удалить</button>
+      </div>
+    </div>`).join("");
+}
+
+function showDriverForm(driver = null) {
+  driverForm.hidden = false;
+  driverError.hidden = true;
+  driverId.value = driver?.id || "";
+  driverNameInput.value = driver?.name || "";
+  driverEmail.value = driver?.email || "";
+  driverPhone.value = driver?.phone || "";
+  driverSubmit.textContent = driver ? "Сохранить" : "Добавить";
+  driverNameInput.focus();
+}
+
+function hideDriverForm() {
+  driverForm.hidden = true;
+  driverForm.reset();
+  driverId.value = "";
+  driverError.hidden = true;
+}
+
+document.getElementById("addDriver")?.addEventListener("click", () => {
+  if (!driverForm.hidden && !driverId.value) {
+    hideDriverForm();
+    return;
+  }
+  showDriverForm();
+});
+
+document.getElementById("driverCancel")?.addEventListener("click", hideDriverForm);
+
+driverForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = driverNameInput.value.trim();
+  const email = driverEmail.value.trim();
+  const phone = driverPhone.value.trim();
+
+  if (!name || !email || !phone) {
+    driverError.textContent = "Заполните ФИО, e-mail и телефон";
+    driverError.hidden = false;
+    return;
+  }
+
+  const list = loadDrivers();
+  const editingId = driverId.value;
+  const duplicate = list.find((item) => item.email.toLowerCase() === email.toLowerCase() && item.id !== editingId);
+  if (duplicate) {
+    driverError.textContent = "Водитель с таким e-mail уже есть в списке";
+    driverError.hidden = false;
+    return;
+  }
+
+  if (editingId) {
+    const driver = list.find((item) => item.id === editingId);
+    if (driver) Object.assign(driver, { name, email, phone });
+  } else {
+    list.push({
+      id: `driver-${Date.now()}`,
+      name,
+      email,
+      phone,
+      active: true,
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  saveDrivers(list);
+  hideDriverForm();
+  renderDrivers();
+  renderDriverOptions();
+  render();
+  saveNote.textContent = editingId ? "Данные водителя обновлены" : `Водитель ${name} добавлен`;
+  setTimeout(() => { saveNote.textContent = ""; }, 4000);
+});
+
+driverListEl?.addEventListener("click", (event) => {
+  const editId = event.target.dataset.edit;
+  const toggleId = event.target.dataset.toggle;
+  const removeId = event.target.dataset.remove;
+
+  if (editId) {
+    const driver = loadDrivers().find((item) => item.id === editId);
+    if (driver) showDriverForm(driver);
+    return;
+  }
+
+  if (toggleId) {
+    const list = loadDrivers();
+    const driver = list.find((item) => item.id === toggleId);
+    if (driver) {
+      driver.active = driver.active === false;
+      saveDrivers(list);
+      renderDrivers();
+      renderDriverOptions();
+      render();
+    }
+    return;
+  }
+
+  if (removeId) {
+    const list = loadDrivers();
+    const driver = list.find((item) => item.id === removeId);
+    if (driver && confirm(`Удалить водителя ${driver.name}?`)) {
+      saveDrivers(list.filter((item) => item.id !== removeId));
+      renderDrivers();
+      renderDriverOptions();
+      render();
+    }
+  }
+});
+
 /* ---------- Логисты ---------- */
 const logistStorageKey = "starco-logists-v1";
 
@@ -455,9 +638,12 @@ document.getElementById("todayDate").textContent = new Date().toLocaleDateString
 });
 
 seedLogists();
+seedDrivers();
+renderDriverOptions();
 render();
 renderArchive();
 renderLogists();
+renderDrivers();
 
 document.addEventListener("change", (event) => {
   if (event.target.matches(".logist-select")) {
