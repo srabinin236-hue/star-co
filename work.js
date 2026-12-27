@@ -369,12 +369,53 @@ function completeCurrentTask(truckId, state) {
 
 searchInput?.addEventListener("input", applySearch);
 
-document.getElementById("clearAll").addEventListener("click", () => {
-  if (confirm("Очистить все задания и закрепления?")) {
-    localStorage.removeItem(storageKey);
-    render();
-    saveNote.textContent = "Рабочая панель очищена";
+const clearAllBtn = document.getElementById("clearAll");
+let clearPending = false;
+let clearTimer = null;
+
+function resetClearConfirm() {
+  clearPending = false;
+  if (clearTimer) window.clearTimeout(clearTimer);
+  clearTimer = null;
+  clearAllBtn.classList.remove("btn--danger");
+  clearAllBtn.textContent = "Очистить все";
+}
+
+clearAllBtn.addEventListener("click", () => {
+  if (!clearPending) {
+    clearPending = true;
+    clearAllBtn.classList.add("btn--danger");
+    clearAllBtn.textContent = "Подтвердить очистку";
+    saveNote.textContent = "Все рейсы будут очищены (закрепления водителей и прицепов сохранятся). Нажмите кнопку ещё раз.";
+    clearTimer = window.setTimeout(() => {
+      resetClearConfirm();
+      if (saveNote.textContent.startsWith("Все рейсы будут очищены")) saveNote.textContent = "";
+    }, 6000);
+    return;
   }
+
+  resetClearConfirm();
+  const current = loadState();
+  const next = {};
+  Object.keys(current).forEach((truckId) => {
+    const item = current[truckId] || {};
+    next[truckId] = {
+      trailer: item.trailer || "",
+      driver: item.driver || "",
+      logist: "",
+      current: "",
+      next: "",
+      nextLogist: "",
+      stage: "no-load",
+    };
+  });
+  localStorage.setItem(storageKey, JSON.stringify(next));
+  saveNote.textContent = "Рейсы очищены. Водители и полуприцепы остались закреплены.";
+  window.setTimeout(() => {
+    if (saveNote.textContent.startsWith("Рейсы очищены")) saveNote.textContent = "";
+  }, 5000);
+  render();
+  renderArchive();
 });
 
 grid.addEventListener("click", (event) => {

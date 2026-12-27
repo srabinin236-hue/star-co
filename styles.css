@@ -294,6 +294,19 @@ a {
   font-size: 13px;
 }
 
+.btn--danger {
+  border-color: rgba(255, 86, 86, 0.75) !important;
+  color: #ff8f8f !important;
+  background: rgba(255, 60, 60, 0.16) !important;
+  box-shadow: 0 0 18px rgba(255, 60, 60, 0.25) !important;
+  animation: dangerPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes dangerPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 60, 60, 0.2); }
+  50% { box-shadow: 0 0 24px rgba(255, 60, 60, 0.45); }
+}
+
 .btn--lg {
   padding: 14px 24px;
   font-size: 15px;
