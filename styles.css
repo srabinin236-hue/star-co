@@ -66,16 +66,18 @@ a {
   mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.95), transparent 85%);
 }
 
-.bg-logo {
+.bg-photo {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
-  background-image: url("logo-bg.png");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: 100% auto;
-  opacity: 0.09;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(5, 9, 20, 0.8) 0%, rgba(5, 9, 20, 0.68) 45%, rgba(5, 9, 20, 0.9) 100%),
+    url("bg-photo.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, center center;
+  background-size: cover, cover;
 }
 
 .ambient-glow {
