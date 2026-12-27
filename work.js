@@ -199,7 +199,7 @@ function render() {
           <span class="work-card__model">${truck.model}</span>
           <span class="work-card__plate">${truck.plate}</span>
           <span class="work-card__driver"><span class="work-card__driver-label">ВОДИТЕЛЬ</span>${driverName}</span>
-          <span class="work-card__logist ${item.logist ? "" : "work-card__logist--none"}"><span class="work-card__logist-label">ЛОГИСТ</span>${logistNameById(item.logist) || "Не назначен"}</span>
+          <span class="work-card__logist ${item.logist ? "" : "work-card__logist--none"}"><span class="work-card__logist-label">ЛОГИСТ РЕЙСА</span>${logistNameById(item.logist) || "Не назначен"}</span>
           <span class="work-card__stage work-card__stage--${stage}"><span class="pulse-dot"></span>${stageLabels[stage] || "На погрузке"}</span>
           <span class="work-card__next ${hasNext ? "work-card__next--yes" : "work-card__next--no"}"><span class="work-card__next-label">ОБРАТНЫЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}</span>
           <span class="work-card__toggle">Открыть</span>
@@ -210,10 +210,21 @@ function render() {
           <label class="field"><span>Полуприцеп</span><input type="text" list="trailerOptions" data-id="${truck.id}" data-field="trailer" value="${trailerLabel(item.trailer)}" placeholder="Выберите или введите номер" autocomplete="off" /></label>
           <label class="field driver-field"><span>Водитель</span><input class="driver-input" type="text" list="driverOptions" data-id="${truck.id}" data-field="driver" value="${item.driver || ""}" placeholder="Выберите или введите часть фамилии" autocomplete="off" /></label>
           </div>
-          <label class="field"><span>Ответственный логист</span><select class="logist-select" data-id="${truck.id}" data-field="logist">${logistMarkup(item.logist)}</select></label>
-          <label class="field"><span>Стадия текущего задания</span><select class="stage-select" data-id="${truck.id}" data-field="stage" ${currentTask.trim() ? "" : "disabled"}>${stageMarkup(stage)}</select></label>
-          <label class="field task-line"><span>Текущее задание</span><textarea data-id="${truck.id}" data-field="current" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${currentTask}</textarea></label>
-          <label class="field task-line"><span>Следующее задание</span><textarea data-id="${truck.id}" data-field="next" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${nextTask}</textarea></label>
+
+          <div class="trip-block">
+            <div class="trip-block__title"><span class="pulse-dot pulse-dot--orange"></span> Текущий рейс</div>
+            <div class="trip-block__row">
+              <label class="field"><span>Ответственный логист</span><select class="logist-select" data-id="${truck.id}" data-field="logist">${logistMarkup(item.logist)}</select></label>
+              <label class="field"><span>Стадия рейса</span><select class="stage-select" data-id="${truck.id}" data-field="stage" ${currentTask.trim() ? "" : "disabled"}>${stageMarkup(stage)}</select></label>
+            </div>
+            <label class="field task-line"><span>Задание</span><textarea data-id="${truck.id}" data-field="current" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${currentTask}</textarea></label>
+          </div>
+
+          <div class="trip-block trip-block--next">
+            <div class="trip-block__title"><span class="pulse-dot"></span> Следующий рейс</div>
+            <label class="field"><span>Ответственный логист</span><select class="logist-select" data-id="${truck.id}" data-field="nextLogist">${logistMarkup(item.nextLogist)}</select></label>
+            <label class="field task-line"><span>Задание</span><textarea data-id="${truck.id}" data-field="next" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${nextTask}</textarea></label>
+          </div>
         </div>
       </details>`;
   }).join("");
@@ -294,9 +305,10 @@ function completeCurrentTask(truckId, state) {
   state[truckId] = {
     trailer: item.trailer || "",
     driver: item.driver || "",
-    logist: item.logist || "",
+    logist: item.next?.trim() ? (item.nextLogist || "") : "",
     current: item.next || "",
     next: "",
+    nextLogist: "",
     stage: item.next?.trim() ? "created" : "no-load",
   };
 }
@@ -676,9 +688,18 @@ renderDrivers();
 
 document.addEventListener("change", (event) => {
   if (event.target.matches(".logist-select")) {
+    const isNext = event.target.dataset.field === "nextLogist";
     const card = event.target.closest(".work-card");
-    const badge = card?.querySelector(".work-card__logist");
     const item = loadLogists().find((logist) => logist.id === event.target.value);
+    if (isNext) {
+      const nextBadge = card?.querySelector(".work-card__next-logist");
+      if (nextBadge) {
+        nextBadge.classList.toggle("work-card__logist--none", !item);
+        nextBadge.innerHTML = `<span class="work-card__logist-label">ЛОГИСТ РЕЙСА</span>${item ? item.name : "Не назначен"}`;
+      }
+      return;
+    }
+    const badge = card?.querySelector(".work-card__logist");
     if (badge) {
       badge.classList.toggle("work-card__logist--none", !item);
       badge.innerHTML = `<span class="work-card__logist-label">ЛОГИСТ</span>${item ? item.name : "Не назначен"}`;

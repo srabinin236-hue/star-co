@@ -1263,6 +1263,45 @@ a {
   resize: vertical;
 }
 
+.trip-block {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid rgba(255, 138, 0, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 138, 0, 0.045);
+}
+
+.trip-block--next {
+  border-color: rgba(56, 189, 248, 0.26);
+  background: rgba(56, 189, 248, 0.045);
+}
+
+.trip-block__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: "Exo 2", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+
+.trip-block--next .trip-block__title {
+  color: var(--cyan);
+}
+
+.trip-block__title .pulse-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.trip-block__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
 .work-card__header {
   display: flex;
   justify-content: space-between;
@@ -2008,7 +2047,8 @@ a {
 
   .work-grid,
   .work-card__fields,
-  .task-fields {
+  .task-fields,
+  .trip-block__row {
     grid-template-columns: 1fr;
   }
 
