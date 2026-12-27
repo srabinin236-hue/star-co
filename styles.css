@@ -1037,7 +1037,7 @@ a {
 
 .work-card__summary {
   display: grid;
-  grid-template-columns: 72px minmax(150px, 0.8fr) minmax(150px, auto) minmax(220px, 1.25fr) auto auto;
+  grid-template-columns: 72px minmax(150px, 0.8fr) minmax(150px, auto) minmax(200px, 1fr) auto auto auto;
   align-items: center;
   gap: 14px;
   min-height: 58px;
@@ -1098,6 +1098,46 @@ a {
 .work-card__stage .pulse-dot {
   width: 6px;
   height: 6px;
+}
+
+.work-card__next {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(147, 166, 200, 0.28);
+  font-family: "Exo 2", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.work-card__next-label {
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.work-card__next--yes {
+  color: #d5ed9b;
+  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.06);
+}
+
+.work-card__next--yes .work-card__next-label {
+  color: rgba(213, 237, 155, 0.75);
+}
+
+.work-card__next--no {
+  color: var(--text-muted);
+}
+
+.work-card__next--no .work-card__next-label {
+  color: rgba(147, 166, 200, 0.6);
 }
 
 .work-card__stage--created {
@@ -1763,8 +1803,13 @@ a {
     grid-column: 1;
   }
 
+  .work-card__next {
+    grid-column: 1;
+    align-self: start;
+  }
+
   .work-card__toggle {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 5;
   }
 }

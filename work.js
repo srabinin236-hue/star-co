@@ -131,6 +131,7 @@ function render() {
     const currentTask = item.current || "";
     const nextTask = item.next || "";
     const stage = currentTask.trim() ? (item.stage || "created") : "no-load";
+    const hasNext = Boolean(nextTask.trim());
     return `
       <details class="work-card hud-panel">
         <div class="hud-corner hud-corner--tl"></div><div class="hud-corner hud-corner--tr"></div>
@@ -140,6 +141,7 @@ function render() {
           <span class="work-card__plate">${truck.plate}</span>
           <span class="work-card__driver"><span class="work-card__driver-label">ВОДИТЕЛЬ</span>${driverName}</span>
           <span class="work-card__stage work-card__stage--${stage}"><span class="pulse-dot"></span>${stageLabels[stage] || "На погрузке"}</span>
+          <span class="work-card__next ${hasNext ? "work-card__next--yes" : "work-card__next--no"}"><span class="work-card__next-label">ОБРАТНЫЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}</span>
           <span class="work-card__toggle">Открыть</span>
         </summary>
         <div class="work-card__details">
@@ -259,6 +261,16 @@ document.addEventListener("input", (event) => {
   const value = event.target.value.trim().toLocaleLowerCase("ru-RU");
   const match = drivers.find((driver) => driver.toLocaleLowerCase("ru-RU") === value);
   if (match) event.target.value = match;
+});
+
+document.addEventListener("input", (event) => {
+  if (!event.target.matches('[data-field="next"]')) return;
+  const card = event.target.closest(".work-card");
+  const badge = card?.querySelector(".work-card__next");
+  if (!badge) return;
+  const hasNext = Boolean(event.target.value.trim());
+  badge.className = `work-card__next ${hasNext ? "work-card__next--yes" : "work-card__next--no"}`;
+  badge.innerHTML = `<span class="work-card__next-label">ОБРАТНЫЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}`;
 });
 
 document.addEventListener("input", (event) => {
