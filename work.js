@@ -15,12 +15,12 @@ const trailers = [
 ];
 
 const defaultDrivers = [
-  { id: "driver-1", name: "Юров Андрей Васильевич", email: "yurov@star-co.ltd", phone: "+7 900 000-00-01", active: true },
-  { id: "driver-2", name: "Замятин Олег Валентинович", email: "zamyatin@star-co.ltd", phone: "+7 900 000-00-02", active: true },
-  { id: "driver-3", name: "Клюев Александр Викторович", email: "klyuev@star-co.ltd", phone: "+7 900 000-00-03", active: true },
-  { id: "driver-4", name: "Шкатов Сергей Викторович", email: "shkatov@star-co.ltd", phone: "+7 900 000-00-04", active: true },
-  { id: "driver-5", name: "Ряженов Владимир Михайлович", email: "ryazhenov@star-co.ltd", phone: "+7 900 000-00-05", active: true },
-  { id: "driver-6", name: "Зубенко Сергей Владимирович", email: "zubenko@star-co.ltd", phone: "+7 900 000-00-06", active: true },
+  { id: "driver-1", name: "Юров Андрей Васильевич", phone: "+7 900 000-00-01", active: true },
+  { id: "driver-2", name: "Замятин Олег Валентинович", phone: "+7 900 000-00-02", active: true },
+  { id: "driver-3", name: "Клюев Александр Викторович", phone: "+7 900 000-00-03", active: true },
+  { id: "driver-4", name: "Шкатов Сергей Викторович", phone: "+7 900 000-00-04", active: true },
+  { id: "driver-5", name: "Ряженов Владимир Михайлович", phone: "+7 900 000-00-05", active: true },
+  { id: "driver-6", name: "Зубенко Сергей Владимирович", phone: "+7 900 000-00-06", active: true },
 ];
 
 const drivers = defaultDrivers.map((driver) => driver.name);
@@ -50,7 +50,6 @@ const driverCountEl = document.getElementById("driverCount");
 const driverForm = document.getElementById("driverForm");
 const driverId = document.getElementById("driverId");
 const driverNameInput = document.getElementById("driverNameInput");
-const driverEmail = document.getElementById("driverEmail");
 const driverPhone = document.getElementById("driverPhone");
 const driverSubmit = document.getElementById("driverSubmit");
 const driverError = document.getElementById("driverError");
@@ -449,6 +448,14 @@ grid.addEventListener("click", (event) => {
 const driverStorageKey = "starco-drivers-v1";
 
 function seedDrivers() {
+  const migrationKey = "starco-drivers-email-removed-v1";
+  if (localStorage.getItem(migrationKey) !== "1") {
+    const existing = loadDrivers();
+    if (Array.isArray(existing) && existing.length) {
+      saveDrivers(existing.map(({ email, ...rest }) => rest));
+    }
+    localStorage.setItem(migrationKey, "1");
+  }
   if (localStorage.getItem(driverStorageKey) === null) {
     saveDrivers(defaultDrivers.map((item) => ({ ...item })));
   }
@@ -493,9 +500,7 @@ function renderDrivers() {
       <div class="logist-item__main">
         <span class="logist-item__name">${driver.name}</span>
         <span class="logist-item__meta">
-          <a href="mailto:${driver.email}">${driver.email}</a>
-          <span class="logist-item__sep">·</span>
-          <a href="tel:${driver.phone.replace(/[^+\d]/g, "")}">${driver.phone}</a>
+          <a href="tel:${(driver.phone || "").replace(/[^+\d]/g, "")}">${driver.phone || "Телефон не указан"}</a>
           <span class="logist-item__sep">·</span>
           <span>Категория «СЕ»</span>
         </span>
@@ -514,7 +519,6 @@ function showDriverForm(driver = null) {
   driverError.hidden = true;
   driverId.value = driver?.id || "";
   driverNameInput.value = driver?.name || "";
-  driverEmail.value = driver?.email || "";
   driverPhone.value = driver?.phone || "";
   driverSubmit.textContent = driver ? "Сохранить" : "Добавить";
   driverNameInput.focus();
@@ -540,32 +544,30 @@ document.getElementById("driverCancel")?.addEventListener("click", hideDriverFor
 driverForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = driverNameInput.value.trim();
-  const email = driverEmail.value.trim();
   const phone = driverPhone.value.trim();
 
-  if (!name || !email || !phone) {
-    driverError.textContent = "Заполните ФИО, e-mail и телефон";
+  if (!name) {
+    driverError.textContent = "Укажите ФИО водителя";
     driverError.hidden = false;
     return;
   }
 
   const list = loadDrivers();
   const editingId = driverId.value;
-  const duplicate = list.find((item) => item.email.toLowerCase() === email.toLowerCase() && item.id !== editingId);
+  const duplicate = list.find((item) => item.name.toLowerCase() === name.toLowerCase() && item.id !== editingId);
   if (duplicate) {
-    driverError.textContent = "Водитель с таким e-mail уже есть в списке";
+    driverError.textContent = "Водитель с таким ФИО уже есть в списке";
     driverError.hidden = false;
     return;
   }
 
   if (editingId) {
     const driver = list.find((item) => item.id === editingId);
-    if (driver) Object.assign(driver, { name, email, phone });
+    if (driver) Object.assign(driver, { name, phone });
   } else {
     list.push({
       id: `driver-${Date.now()}`,
       name,
-      email,
       phone,
       active: true,
       createdAt: new Date().toISOString(),
