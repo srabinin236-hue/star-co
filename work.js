@@ -193,7 +193,7 @@ function render() {
     const stage = currentTask.trim() ? (item.stage || "created") : "no-load";
     const hasNext = Boolean(nextTask.trim());
     return `
-      <details class="work-card hud-panel" data-search="${`${truck.model} ${truck.plate} ${driverName}`.toLocaleLowerCase("ru-RU")}">
+      <details class="work-card hud-panel" data-truck="${truck.id}" data-search="${`${truck.model} ${truck.plate} ${driverName}`.toLocaleLowerCase("ru-RU")}">
         <div class="hud-corner hud-corner--tl"></div><div class="hud-corner hud-corner--tr"></div>
         <summary class="work-card__summary">
           <span class="work-card__model">${truck.model}</span>
@@ -224,6 +224,12 @@ function render() {
             <div class="trip-block__title"><span class="pulse-dot"></span> Следующий рейс</div>
             <label class="field"><span>Ответственный логист</span><select class="logist-select" data-id="${truck.id}" data-field="nextLogist">${logistMarkup(item.nextLogist)}</select></label>
             <label class="field task-line"><span>Задание</span><textarea data-id="${truck.id}" data-field="next" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${nextTask}</textarea></label>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn--primary btn--sm" type="button" data-save="${truck.id}">Сохранить карточку</button>
+            <button class="btn btn--glass btn--sm" type="button" data-revert="${truck.id}">Отменить</button>
+            <span class="card-actions__note" data-note="${truck.id}"></span>
           </div>
         </div>
       </details>`;
@@ -260,30 +266,77 @@ function collectState() {
   return state;
 }
 
-function save() {
-  const state = collectState();
-  trucks.forEach((truck) => {
-    if (!state[truck.id]?.current?.trim()) {
-      state[truck.id] ||= {};
-      state[truck.id].stage = "no-load";
+function saveTruck(truckId) {
+  const card = grid.querySelector(`.work-card[data-truck="${truckId}"]`);
+  if (!card) return;
+
+  const state = loadState();
+  const item = state[truckId] || {};
+
+  card.querySelectorAll("[data-field]").forEach((element) => {
+    const { field } = element.dataset;
+    if (field === "trailer") {
+      const value = element.value.trim().toLocaleLowerCase("ru-RU");
+      const trailer = trailers.find((entry) => `${entry.model} — ${entry.plate}`.toLocaleLowerCase("ru-RU") === value);
+      item.trailer = trailer ? trailer.id : "";
+    } else {
+      item[field] = element.value;
     }
   });
-  const completedTrucks = trucks.filter((truck) => state[truck.id]?.stage === "completed");
 
-  completedTrucks.forEach((truck) => completeCurrentTask(truck.id, state));
-  localStorage.setItem(storageKey, JSON.stringify(state));
-  render();
-  renderArchive();
-
-  if (completedTrucks.length) {
-    saveNote.textContent = completedTrucks.length === 1
-      ? "Задание завершено и отправлено в архив. Следующее назначено текущим."
-      : `В архив отправлено заданий: ${completedTrucks.length}. Следующие назначены текущими.`;
-    return;
+  if (!String(item.current || "").trim()) {
+    item.stage = "no-load";
+  } else if (!item.stage || item.stage === "no-load") {
+    item.stage = "created";
   }
 
-  saveNote.textContent = `Сохранено: ${new Date().toLocaleString("ru-RU")}`;
-  setTimeout(() => { saveNote.textContent = ""; }, 3500);
+  state[truckId] = item;
+
+  let completed = false;
+  if (item.stage === "completed") {
+    completeCurrentTask(truckId, state);
+    completed = true;
+  }
+
+  localStorage.setItem(storageKey, JSON.stringify(state));
+
+  const note = card.querySelector(`[data-note="${truckId}"]`);
+  if (note) {
+    note.textContent = completed
+      ? "Рейс завершён и отправлен в архив. Следующий рейс стал текущим."
+      : `Сохранено в ${new Date().toLocaleTimeString("ru-RU")}`;
+    setTimeout(() => { if (note) note.textContent = ""; }, 4000);
+  }
+
+  if (completed) {
+    render();
+    renderArchive();
+  }
+}
+
+function restoreTruck(truckId) {
+  const state = loadState();
+  const item = state[truckId] || {};
+  const card = grid.querySelector(`.work-card[data-truck="${truckId}"]`);
+  if (!card) return;
+
+  card.querySelector('[data-field="trailer"]').value = trailerLabel(item.trailer);
+  card.querySelector('[data-field="driver"]').value = item.driver || "";
+  card.querySelector('[data-field="logist"]').value = item.logist || "";
+  card.querySelector('[data-field="nextLogist"]').value = item.nextLogist || "";
+  card.querySelector('[data-field="current"]').value = item.current || "";
+  card.querySelector('[data-field="next"]').value = item.next || "";
+
+  const stageSelect = card.querySelector('[data-field="stage"]');
+  const stage = String(item.current || "").trim() ? (item.stage || "created") : "no-load";
+  stageSelect.value = stage;
+  stageSelect.disabled = !String(item.current || "").trim();
+
+  const note = card.querySelector(`[data-note="${truckId}"]`);
+  if (note) {
+    note.textContent = "Изменения отменены";
+    setTimeout(() => { if (note) note.textContent = ""; }, 3000);
+  }
 }
 
 function completeCurrentTask(truckId, state) {
@@ -313,13 +366,27 @@ function completeCurrentTask(truckId, state) {
   };
 }
 
-document.getElementById("saveAll").addEventListener("click", save);
-searchInput?.addEventListener("input", applySearch);
 document.getElementById("clearAll").addEventListener("click", () => {
   if (confirm("Очистить все задания и закрепления?")) {
     localStorage.removeItem(storageKey);
     render();
     saveNote.textContent = "Рабочая панель очищена";
+  }
+});
+
+grid.addEventListener("click", (event) => {
+  const saveBtn = event.target.closest("[data-save]");
+  if (saveBtn) {
+    event.preventDefault();
+    event.stopPropagation();
+    saveTruck(saveBtn.dataset.save);
+    return;
+  }
+  const revertBtn = event.target.closest("[data-revert]");
+  if (revertBtn) {
+    event.preventDefault();
+    event.stopPropagation();
+    restoreTruck(revertBtn.dataset.revert);
   }
 });
 
