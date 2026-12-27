@@ -1,0 +1,283 @@
+const trucks = [
+  { id: "truck-1", model: "FAW J7", plate: "А 702 МТ 136" },
+  { id: "truck-2", model: "FAW J7", plate: "М 730 МХ 136" },
+  { id: "truck-3", model: "KAMAZ 5490", plate: "Е 139 ЕХ 136" },
+  { id: "truck-4", model: "FOTON AUMAN", plate: "Н 877 МЕ 136" },
+  { id: "truck-5", model: "FOTON AUMAN", plate: "К 524 РА 136" },
+];
+
+const trailers = [
+  { id: "trailer-1", model: "KÖGEL", type: "Штора", plate: "ЕК 5721 36" },
+  { id: "trailer-2", model: "КУПАВА", type: "Изотерм", plate: "ВК 5754 36" },
+  { id: "trailer-3", model: "SCHMITZ", type: "Штора", plate: "ВЕ 3345 36" },
+  { id: "trailer-4", model: "RENDERS", type: "Штора", plate: "ВЕ 2849 36" },
+  { id: "trailer-5", model: "SCHMITZ", type: "Штора", plate: "АХ 5450 36" },
+];
+
+const drivers = [
+  "Юров Андрей Васильевич",
+  "Замятин Олег Валентинович",
+  "Клюев Александр Викторович",
+  "Шкатов Сергей Викторович",
+  "Ряженов Владимир Михайлович",
+  "Зубенко Сергей Владимирович",
+];
+
+const storageKey = "starco-work-board-v1";
+const archiveKey = "starco-work-archive-v1";
+const grid = document.getElementById("workGrid");
+const saveNote = document.getElementById("saveNote");
+const archiveList = document.getElementById("archiveList");
+const archiveCount = document.getElementById("archiveCount");
+const driverOptions = document.getElementById("driverOptions");
+const truckOptions = document.getElementById("truckOptions");
+const trailerOptions = document.getElementById("trailerOptions");
+
+truckOptions.innerHTML = trucks.map((truck) => `<option value="${truck.model} — ${truck.plate}"></option>`).join("");
+driverOptions.innerHTML = drivers.map((driver) => `<option value="${driver}"></option>`).join("");
+trailerOptions.innerHTML = trailers.map((trailer) => `<option value="${trailer.model} — ${trailer.plate}"></option>`).join("");
+
+const trailerLabel = (id) => {
+  const trailer = trailers.find((item) => item.id === id);
+  return trailer ? `${trailer.model} — ${trailer.plate}` : "";
+};
+
+const optionMarkup = (items, emptyText, selected = "") =>
+  `<option value="">${emptyText}</option>` + items.map((item) => {
+    const value = typeof item === "string" ? item : item.id;
+    const label = typeof item === "string" ? item : `${item.model} — ${item.plate}`;
+    return `<option value="${value}" ${value === selected ? "selected" : ""}>${label}</option>`;
+  }).join("");
+
+const stageMarkup = (selected = "") => {
+  const stages = [
+    ["no-load", "НЕТ ЗАГРУЗКИ"],
+    ["created", "Создано"],
+    ["loading", "На погрузке"],
+    ["on-route", "В пути"],
+    ["unloading", "На выгрузке"],
+    ["completed", "Завершено"],
+  ];
+  return stages.map(([value, label]) =>
+    `<option value="${value}" ${value === selected ? "selected" : ""}>${label}</option>`
+  ).join("");
+};
+
+const stageLabels = {
+  created: "Создано",
+  "no-load": "НЕТ ЗАГРУЗКИ",
+  loading: "На погрузке",
+  "on-route": "В пути",
+  unloading: "На выгрузке",
+  completed: "Завершено",
+};
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(storageKey)) || {}; }
+  catch { return {}; }
+}
+
+function loadArchive() {
+  try { return JSON.parse(localStorage.getItem(archiveKey)) || []; }
+  catch { return []; }
+}
+
+function taskSummary(item, prefix = "") {
+  const legacyText = prefix ? "" : (item.current || "");
+  if (legacyText) return { text: legacyText };
+  const loadAddress = item[`${prefix}loadAddress`] || "Адрес загрузки не указан";
+  const loadTime = item[`${prefix}loadTime`] || "Время не указано";
+  const shipper = item[`${prefix}shipper`] || "Грузоотправитель не указан";
+  const unloadAddress = item[`${prefix}unloadAddress`] || "Адрес выгрузки не указан";
+  const unloadTime = item[`${prefix}unloadTime`] || "Время не указано";
+  const consignee = item[`${prefix}consignee`] || "Грузополучатель не указан";
+  const details = [
+    `Загрузка: ${loadAddress}`,
+    `время ${loadTime}`,
+    `грузоотправитель: ${shipper}`,
+    `Выгрузка: ${unloadAddress}`,
+    `время ${unloadTime}`,
+    `грузополучатель: ${consignee}`,
+  ];
+  return { text: details.join(" | ") };
+}
+
+function renderArchive() {
+  const archive = loadArchive();
+  archiveCount.textContent = `${archive.length} ЗАПИСЕЙ`;
+  if (!archive.length) {
+    archiveList.innerHTML = `<div class="archive-empty">Завершенных заданий пока нет</div>`;
+    return;
+  }
+  archiveList.innerHTML = archive.map((entry) => `
+    <details class="archive-item">
+      <summary>
+        <span class="archive-item__truck">${entry.truckModel}</span>
+        <span class="archive-item__plate">${entry.truckPlate}</span>
+        <span class="archive-item__driver">${entry.driver || "Водитель не указан"}</span>
+        <span class="archive-item__date">${entry.completedAt}</span>
+      </summary>
+      <div class="archive-item__body">
+        <div>${entry.task.text || "Задание без описания"}</div>
+      </div>
+    </details>`).join("");
+}
+
+function render() {
+  const state = loadState();
+  grid.innerHTML = trucks.map((truck, index) => {
+    const item = state[truck.id] || {};
+    const driverName = item.driver || "Водитель не закреплен";
+    const currentTask = item.current || "";
+    const nextTask = item.next || "";
+    const stage = currentTask.trim() ? (item.stage || "created") : "no-load";
+    return `
+      <details class="work-card hud-panel">
+        <div class="hud-corner hud-corner--tl"></div><div class="hud-corner hud-corner--tr"></div>
+        <summary class="work-card__summary">
+          <span class="work-card__unit">UNIT 0${index + 1}</span>
+          <span class="work-card__model">${truck.model}</span>
+          <span class="work-card__plate">${truck.plate}</span>
+          <span class="work-card__driver"><span class="work-card__driver-label">ВОДИТЕЛЬ</span>${driverName}</span>
+          <span class="work-card__stage work-card__stage--${stage}"><span class="pulse-dot"></span>${stageLabels[stage] || "На погрузке"}</span>
+          <span class="work-card__toggle">Открыть</span>
+        </summary>
+        <div class="work-card__details">
+          <div class="work-card__fields">
+          <label class="field"><span>Автомобиль</span><input type="text" list="truckOptions" value="${truck.model} — ${truck.plate}" placeholder="Выберите машину" autocomplete="off" /></label>
+          <label class="field"><span>Полуприцеп</span><input type="text" list="trailerOptions" data-id="${truck.id}" data-field="trailer" value="${trailerLabel(item.trailer)}" placeholder="Выберите или введите номер" autocomplete="off" /></label>
+          <label class="field driver-field"><span>Водитель</span><input class="driver-input" type="text" list="driverOptions" data-id="${truck.id}" data-field="driver" value="${item.driver || ""}" placeholder="Выберите или введите часть фамилии" autocomplete="off" /></label>
+          </div>
+          <label class="field"><span>Стадия текущего задания</span><select class="stage-select" data-id="${truck.id}" data-field="stage" ${currentTask.trim() ? "" : "disabled"}>${stageMarkup(stage)}</select></label>
+          <label class="field task-line"><span>Текущее задание</span><textarea data-id="${truck.id}" data-field="current" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${currentTask}</textarea></label>
+          <label class="field task-line"><span>Следующее задание</span><textarea data-id="${truck.id}" data-field="next" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${nextTask}</textarea></label>
+        </div>
+      </details>`;
+  }).join("");
+}
+
+function collectState() {
+  const state = {};
+  document.querySelectorAll("[data-id][data-field]").forEach((element) => {
+    const { id, field } = element.dataset;
+    state[id] ||= {};
+    if (field === "trailer") {
+      const value = element.value.trim().toLocaleLowerCase("ru-RU");
+      const trailer = trailers.find((item) => `${item.model} — ${item.plate}`.toLocaleLowerCase("ru-RU") === value);
+      state[id][field] = trailer ? trailer.id : "";
+    } else {
+      state[id][field] = element.value;
+    }
+  });
+  return state;
+}
+
+function save() {
+  const state = collectState();
+  trucks.forEach((truck) => {
+    if (!state[truck.id]?.current?.trim()) {
+      state[truck.id] ||= {};
+      state[truck.id].stage = "no-load";
+    }
+  });
+  const completedTrucks = trucks.filter((truck) => state[truck.id]?.stage === "completed");
+
+  completedTrucks.forEach((truck) => completeCurrentTask(truck.id, state));
+  localStorage.setItem(storageKey, JSON.stringify(state));
+  render();
+  renderArchive();
+
+  if (completedTrucks.length) {
+    saveNote.textContent = completedTrucks.length === 1
+      ? "Задание завершено и отправлено в архив. Следующее назначено текущим."
+      : `В архив отправлено заданий: ${completedTrucks.length}. Следующие назначены текущими.`;
+    return;
+  }
+
+  saveNote.textContent = `Сохранено: ${new Date().toLocaleString("ru-RU")}`;
+  setTimeout(() => { saveNote.textContent = ""; }, 3500);
+}
+
+function completeCurrentTask(truckId, state) {
+  const item = state[truckId] || {};
+  const truck = trucks.find((entry) => entry.id === truckId);
+  const archive = loadArchive();
+  archive.unshift({
+    id: `${truckId}-${Date.now()}`,
+    truckModel: truck.model,
+    truckPlate: truck.plate,
+    driver: item.driver || "",
+    trailer: item.trailer || "",
+    completedAt: new Date().toLocaleString("ru-RU"),
+    task: taskSummary(item),
+  });
+  localStorage.setItem(archiveKey, JSON.stringify(archive));
+
+  state[truckId] = {
+    trailer: item.trailer || "",
+    driver: item.driver || "",
+    current: item.next || "",
+    next: "",
+    stage: item.next?.trim() ? "created" : "no-load",
+  };
+}
+
+document.getElementById("saveAll").addEventListener("click", save);
+document.getElementById("clearAll").addEventListener("click", () => {
+  if (confirm("Очистить все задания и закрепления?")) {
+    localStorage.removeItem(storageKey);
+    render();
+    saveNote.textContent = "Рабочая панель очищена";
+  }
+});
+
+document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ru-RU", {
+  weekday: "long", day: "numeric", month: "long", year: "numeric"
+});
+
+render();
+renderArchive();
+
+document.addEventListener("change", (event) => {
+  if (!event.target.matches(".stage-select")) return;
+  const card = event.target.closest(".work-card");
+  const currentTask = card?.querySelector('[data-field="current"]')?.value.trim();
+  if (!currentTask) {
+    event.target.value = "no-load";
+    return;
+  }
+  event.target.dataset.stage = event.target.value;
+  const stageBadge = card?.querySelector(".work-card__stage");
+  if (stageBadge) {
+    stageBadge.className = `work-card__stage work-card__stage--${event.target.value}`;
+    stageBadge.innerHTML = `<span class="pulse-dot"></span>${stageLabels[event.target.value] || "На погрузке"}`;
+  }
+});
+
+document.addEventListener("input", (event) => {
+  if (!event.target.matches('[data-field="driver"]')) return;
+  const value = event.target.value.trim().toLocaleLowerCase("ru-RU");
+  const match = drivers.find((driver) => driver.toLocaleLowerCase("ru-RU") === value);
+  if (match) event.target.value = match;
+});
+
+document.addEventListener("input", (event) => {
+  if (!event.target.matches('[data-field="current"]')) return;
+  const card = event.target.closest(".work-card");
+  const stageSelect = card?.querySelector(".stage-select");
+  const hasTask = Boolean(event.target.value.trim());
+  if (!stageSelect) return;
+
+  stageSelect.disabled = !hasTask;
+  if (!hasTask) {
+    stageSelect.value = "no-load";
+    const stageBadge = card.querySelector(".work-card__stage");
+    stageBadge.className = "work-card__stage work-card__stage--no-load";
+    stageBadge.innerHTML = `<span class="pulse-dot"></span>${stageLabels["no-load"]}`;
+  } else if (stageSelect.value === "no-load") {
+    stageSelect.value = "created";
+    const stageBadge = card.querySelector(".work-card__stage");
+    stageBadge.className = "work-card__stage work-card__stage--created";
+    stageBadge.innerHTML = `<span class="pulse-dot"></span>${stageLabels.created}`;
+  }
+});

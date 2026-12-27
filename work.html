@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Работа СТ — диспетчерская ООО «Стар-Ко»</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="work-page">
+  <div class="ambient-glow ambient-glow--blue"></div>
+  <div class="ambient-glow ambient-glow--orange"></div>
+  <div class="cyber-grid"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Вернуться на главную">
+        <img src="logo.svg" alt="STARCO логотип" class="logo__img" />
+        <span class="logo__sub">Диспетчерская</span>
+      </a>
+      <div class="header__actions">
+        <span class="work-status"><span class="pulse-dot"></span> СИСТЕМА ONLINE</span>
+        <a href="index.html" class="btn btn--glass btn--sm">На главную</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section work-main">
+    <div class="container">
+      <div class="work-heading">
+        <div>
+          <span class="section__tag">STARCO // OPERATIONS</span>
+          <h1 class="section__title">Работа СТ</h1>
+          <p class="section__desc">Закрепление транспорта и планирование текущих и следующих заданий.</p>
+        </div>
+        <div class="work-heading__date" id="todayDate"></div>
+      </div>
+
+      <div class="work-toolbar hud-panel">
+        <div>
+          <span class="mono-tag">DISPATCH BOARD</span>
+          <strong> Рабочая панель логиста</strong>
+        </div>
+        <div class="work-toolbar__actions">
+          <button class="btn btn--glass btn--sm" type="button" id="clearAll">Очистить все</button>
+          <button class="btn btn--primary btn--sm" type="button" id="saveAll">Сохранить изменения</button>
+        </div>
+      </div>
+
+      <div class="work-grid" id="workGrid"></div>
+      <datalist id="truckOptions"></datalist>
+      <datalist id="driverOptions"></datalist>
+      <datalist id="trailerOptions"></datalist>
+      <section class="archive-section hud-panel">
+        <div class="hud-corner hud-corner--tl"></div><div class="hud-corner hud-corner--tr"></div>
+        <div class="archive-header">
+          <div>
+            <span class="section__tag">ARCHIVE // HISTORY</span>
+            <h2>Архив завершенных заданий</h2>
+          </div>
+          <span class="mono-tag" id="archiveCount">0 ЗАПИСЕЙ</span>
+        </div>
+        <div id="archiveList" class="archive-list"></div>
+      </section>
+      <p class="save-note" id="saveNote"></p>
+    </div>
+  </main>
+
+  <script src="work.js"></script>
+</body>
+</html>

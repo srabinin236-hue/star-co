@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО «Стар-Ко» (STARCO) — Грузоперевозки нового поколения по всей России</title>
+  <meta name="description" content="Транспортная компания ООО «Стар-Ко». Грузоперевозки по всей России собственным и привлеченным автопарком. Работаем с юридическими лицами, ЭДО и ЭТРН." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow--blue"></div>
+  <div class="ambient-glow ambient-glow--orange"></div>
+  <div class="cyber-grid"></div>
+
+  <!-- Шапка -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="ООО Стар-Ко — На главную">
+        <img src="logo.svg" alt="STARCO логотип" class="logo__img" />
+        <span class="logo__sub">ООО «Стар-Ко»</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#fleet" class="nav__link">Автопарк</a>
+        <a href="#fleet" class="nav__link" data-open-tab="drivers">Водители</a>
+        <a href="#advantages" class="nav__link">Технологии</a>
+        <a href="#workflow" class="nav__link">Алгоритм</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+79515541238" class="header__phone">
+          <span class="pulse-dot"></span>
+          89515541238
+        </a>
+        <a href="work.html" class="btn btn--glass btn--sm">Работа СТ</a>
+        <a href="#calc" class="btn btn--primary btn--sm">Рассчитать рейс</a>
+        <button class="burger" id="burger" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <div class="hud-bar">
+          <span class="pulse-dot pulse-dot--orange"></span>
+          <span class="hud-bar__text">LOGISTICS CORE // ВСЯ РОССИЯ • ЭДО • ЭТРН</span>
+        </div>
+
+        <h1 class="hero__title">
+          Грузоперевозки <span class="text-gradient">нового поколения</span> по всей России
+        </h1>
+
+        <p class="hero__subtitle">
+          <strong>ООО «Стар-Ко»</strong> — цифровой контроль каждого километра. Собственный и привлеченный автопарк, мгновенный электронный документооборот (ЭДО и ЭТРН) и точная подача транспорта под задачи вашего бизнеса.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#calc" class="btn btn--primary btn--lg">
+            <span>Запустить расчет рейса</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contacts" class="btn btn--glass btn--lg">Связаться в MAX</a>
+        </div>
+
+        <div class="hero__telemetry">
+          <div class="tele-item">
+            <div class="tele-item__code">GEO // 01</div>
+            <div class="tele-item__val">Вся РФ</div>
+            <div class="tele-item__desc">магистральные и региональные линии</div>
+          </div>
+          <div class="tele-item">
+            <div class="tele-item__code">FLEET // 02</div>
+            <div class="tele-item__val">5 автопоездов + партнеры</div>
+            <div class="tele-item__desc">5 тягачей и 5 полуприцепов в собственности</div>
+          </div>
+          <div class="tele-item">
+            <div class="tele-item__code">DOCS // 03</div>
+            <div class="tele-item__val">ЭДО / ЭТРН</div>
+            <div class="tele-item__desc">безбумажная скорость закрытия</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__card hud-panel reveal">
+        <div class="hud-corner hud-corner--tl"></div>
+        <div class="hud-corner hud-corner--tr"></div>
+        <div class="hud-corner hud-corner--bl"></div>
+        <div class="hud-corner hud-corner--br"></div>
+
+        <div class="hero__card-header">
+          <div class="hero__card-title">
+            <span class="pulse-dot pulse-dot--orange"></span>
+            <span>Терминал расчета ставки</span>
+          </div>
+          <span class="mono-tag">ONLINE</span>
+        </div>
+
+        <form class="quick-form" id="quickForm">
+          <label class="field">
+            <span>Точка загрузки (город)</span>
+            <input type="text" name="from" placeholder="Например: Воронеж" required />
+          </label>
+          <label class="field">
+            <span>Точка выгрузки (город)</span>
+            <input type="text" name="to" placeholder="Например: Москва" required />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Вес / параметры</span>
+              <input type="text" name="cargo" placeholder="20 т, паллеты" required />
+            </label>
+            <label class="field">
+              <span>Телефон / MAX</span>
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Рассчитать маршрут</button>
+          <p class="form-note" id="quickFormNote"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Инфо-лента / Радар -->
+  <div class="ticker-strip">
+    <div class="container ticker-strip__inner">
+      <div class="ticker-item"><span class="mono-accent">01</span> ГЛОНАСС / GPS контроль</div>
+      <div class="ticker-item"><span class="mono-accent">02</span> Электронные накладные ЭТРН</div>
+      <div class="ticker-item"><span class="mono-accent">03</span> Прямой диалог с руководством</div>
+      <div class="ticker-item"><span class="mono-accent">04</span> Подача под проекты до 20+ авто</div>
+    </div>
+  </div>
+
+  <!-- Услуги -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">MODULE // НАПРАВЛЕНИЯ</span>
+        <h2 class="section__title">Логистические решения</h2>
+        <p class="section__desc">Закрываем как точечные срочные отправки, так и системные контракты для производств и дистрибьюторов.</p>
+      </div>
+
+      <div class="cards-grid cards-grid--3">
+        <article class="card hud-panel reveal">
+          <div class="card__top">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <span class="mono-tag">FTL // 20T</span>
+          </div>
+          <h3 class="card__title">Еврофуры 20 тонн</h3>
+          <p class="card__text">Магистральные перевозки тентованными полуприцепами (82–92 м³) по всей территории Российской Федерации.</p>
+        </article>
+
+        <article class="card hud-panel reveal">
+          <div class="card__top">
+            <div class="card__icon card__icon--blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+            </div>
+            <span class="mono-tag">THERMO</span>
+          </div>
+          <h3 class="card__title">Рефрижераторы и изотермы</h3>
+          <p class="card__text">Транспортировка грузов со строгим контролем температурного режима: продукты, напитки, химия, фармацевтика.</p>
+        </article>
+
+        <article class="card hud-panel reveal">
+          <div class="card__top">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h12"/><path d="M17 17l2 2 4-4"/></svg>
+            </div>
+            <span class="mono-tag">SCALE // 24/7</span>
+          </div>
+          <h3 class="card__title">Масштабирование под ключ</h3>
+          <p class="card__text">Оперативная подача пула машин за счет синергии собственного парка и верифицированных перевозчиков-партнеров.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Автопарк -->
+  <section class="section section--alt" id="fleet">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">FLEET // ТРАНСПОРТ</span>
+        <h2 class="section__title">Собственный и привлеченный автопарк</h2>
+        <p class="section__desc">Основа нашей надежности — собственные магистральные тягачи на линии, дополненные проверенным парком партнеров под любые объемы.</p>
+      </div>
+
+      <!-- Переключатель вкладок (Тягачи / Полуприцепы / Водители) -->
+      <div class="fleet-tabs reveal" role="tablist" aria-label="Разделы автопарка">
+        <button type="button" class="fleet-tab is-active" data-tab="tractors" role="tab" aria-selected="true">
+          <span class="fleet-tab__code">01</span> Тягачи <span class="fleet-tab__count">5</span>
+        </button>
+        <button type="button" class="fleet-tab" data-tab="trailers" role="tab" aria-selected="false">
+          <span class="fleet-tab__code">02</span> Полуприцепы <span class="fleet-tab__count">5</span>
+        </button>
+        <button type="button" class="fleet-tab" data-tab="drivers" role="tab" aria-selected="false">
+          <span class="fleet-tab__code">03</span> Водители <span class="fleet-tab__count">6</span>
+        </button>
+      </div>
+
+      <!-- Вкладка 1: Собственные тягачи -->
+      <div class="fleet-pane is-active" id="tab-tractors" role="tabpanel">
+        <div class="own-fleet hud-panel">
+          <div class="hud-corner hud-corner--tl"></div>
+          <div class="hud-corner hud-corner--tr"></div>
+          <div class="hud-corner hud-corner--bl"></div>
+          <div class="hud-corner hud-corner--br"></div>
+
+          <div class="own-fleet__header">
+            <div class="own-fleet__title-wrap">
+              <span class="pulse-dot pulse-dot--orange"></span>
+              <h3 class="own-fleet__title">Собственный парк тягачей ООО «Стар-Ко»</h3>
+            </div>
+            <span class="mono-tag">OWN FLEET // 5 ЕД.</span>
+          </div>
+
+          <div class="tractors-grid">
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">UNIT 01</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> В СТРОЮ</span>
+              </div>
+              <div class="tractor-item__model">FAW J7</div>
+              <div class="tractor-item__type">Магистральный седельный тягач</div>
+              <div class="ru-plate" aria-label="Госномер А702МТ 136">
+                <span class="ru-plate__main">А <b>702</b> МТ</span>
+                <span class="ru-plate__reg">
+                  <b>136</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">UNIT 02</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> В СТРОЮ</span>
+              </div>
+              <div class="tractor-item__model">FAW J7</div>
+              <div class="tractor-item__type">Магистральный седельный тягач</div>
+              <div class="ru-plate" aria-label="Госномер М730МХ 136">
+                <span class="ru-plate__main">М <b>730</b> МХ</span>
+                <span class="ru-plate__reg">
+                  <b>136</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">UNIT 03</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> В СТРОЮ</span>
+              </div>
+              <div class="tractor-item__model">KAMAZ 5490</div>
+              <div class="tractor-item__type">Магистральный седельный тягач</div>
+              <div class="ru-plate" aria-label="Госномер Е139ЕХ 136">
+                <span class="ru-plate__main">Е <b>139</b> ЕХ</span>
+                <span class="ru-plate__reg">
+                  <b>136</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">UNIT 04</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> В СТРОЮ</span>
+              </div>
+              <div class="tractor-item__model">FOTON AUMAN</div>
+              <div class="tractor-item__type">Магистральный седельный тягач</div>
+              <div class="ru-plate" aria-label="Госномер Н877МЕ 136">
+                <span class="ru-plate__main">Н <b>877</b> МЕ</span>
+                <span class="ru-plate__reg">
+                  <b>136</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">UNIT 05</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> В СТРОЮ</span>
+              </div>
+              <div class="tractor-item__model">FOTON AUMAN</div>
+              <div class="tractor-item__type">Магистральный седельный тягач</div>
+              <div class="ru-plate" aria-label="Госномер К524РА 136">
+                <span class="ru-plate__main">К <b>524</b> РА</span>
+                <span class="ru-plate__reg">
+                  <b>136</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 2: Собственные полуприцепы -->
+      <div class="fleet-pane" id="tab-trailers" role="tabpanel">
+        <div class="own-fleet hud-panel">
+          <div class="hud-corner hud-corner--tl"></div>
+          <div class="hud-corner hud-corner--tr"></div>
+          <div class="hud-corner hud-corner--bl"></div>
+          <div class="hud-corner hud-corner--br"></div>
+
+          <div class="own-fleet__header">
+            <div class="own-fleet__title-wrap">
+              <span class="pulse-dot"></span>
+              <h3 class="own-fleet__title">Собственный парк полуприцепов ООО «Стар-Ко»</h3>
+            </div>
+            <span class="mono-tag">TRAILERS // 5 ЕД.</span>
+          </div>
+
+          <div class="tractors-grid">
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">TRAILER 01</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> ШТОРА</span>
+              </div>
+              <div class="tractor-item__model">KÖGEL</div>
+              <div class="tractor-item__type">Шторный полуприцеп</div>
+              <div class="ru-plate" aria-label="Госномер ЕК5721 36">
+                <span class="ru-plate__main">ЕК <b>5721</b></span>
+                <span class="ru-plate__reg">
+                  <b>36</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">TRAILER 02</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> ИЗОТЕРМ</span>
+              </div>
+              <div class="tractor-item__model">КУПАВА</div>
+              <div class="tractor-item__type">Изотермический полуприцеп</div>
+              <div class="ru-plate" aria-label="Госномер ВК5754 36">
+                <span class="ru-plate__main">ВК <b>5754</b></span>
+                <span class="ru-plate__reg">
+                  <b>36</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">TRAILER 03</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> ШТОРА</span>
+              </div>
+              <div class="tractor-item__model">SCHMITZ</div>
+              <div class="tractor-item__type">Шторный полуприцеп</div>
+              <div class="ru-plate" aria-label="Госномер ВЕ3345 36">
+                <span class="ru-plate__main">ВЕ <b>3345</b></span>
+                <span class="ru-plate__reg">
+                  <b>36</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">TRAILER 04</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> ШТОРА</span>
+              </div>
+              <div class="tractor-item__model">RENDERS</div>
+              <div class="tractor-item__type">Шторный полуприцеп</div>
+              <div class="ru-plate" aria-label="Госномер ВЕ2849 36">
+                <span class="ru-plate__main">ВЕ <b>2849</b></span>
+                <span class="ru-plate__reg">
+                  <b>36</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+
+            <div class="tractor-item">
+              <div class="tractor-item__head">
+                <span class="tractor-item__idx">TRAILER 05</span>
+                <span class="tractor-item__status"><span class="pulse-dot"></span> ШТОРА</span>
+              </div>
+              <div class="tractor-item__model">SCHMITZ</div>
+              <div class="tractor-item__type">Шторный полуприцеп</div>
+              <div class="ru-plate" aria-label="Госномер АХ5450 36">
+                <span class="ru-plate__main">АХ <b>5450</b></span>
+                <span class="ru-plate__reg">
+                  <b>36</b>
+                  <small>RUS <i class="ru-flag"></i></small>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 3: Список водителей -->
+      <div class="fleet-pane" id="tab-drivers" role="tabpanel">
+        <div class="own-fleet hud-panel">
+          <div class="hud-corner hud-corner--tl"></div>
+          <div class="hud-corner hud-corner--tr"></div>
+          <div class="hud-corner hud-corner--bl"></div>
+          <div class="hud-corner hud-corner--br"></div>
+
+          <div class="own-fleet__header">
+            <div class="own-fleet__title-wrap">
+              <span class="pulse-dot pulse-dot--orange"></span>
+              <h3 class="own-fleet__title">Водительский состав ООО «Стар-Ко»</h3>
+            </div>
+            <span class="mono-tag">DRIVERS ROSTER // 6 ЧЕЛ.</span>
+          </div>
+
+          <ul class="drivers-list">
+            <li class="driver-row">
+              <span class="driver-row__num">01</span>
+              <span class="driver-row__name">Юров Андрей Васильевич</span>
+              <span class="driver-row__role">Водитель-экспедитор категории «СЕ»</span>
+              <span class="driver-row__badge"><span class="pulse-dot"></span> ШТАТ</span>
+            </li>
+            <li class="driver-row">
+              <span class="driver-row__num">02</span>
+              <span class="driver-row__name">Замятин Олег Валентинович</span>
+              <span class="driver-row__role">Водитель-экспедитор категории «СЕ»</span>
+              <span class="driver-row__badge"><span class="pulse-dot"></span> ШТАТ</span>
+            </li>
+            <li class="driver-row">
+              <span class="driver-row__num">03</span>
+              <span class="driver-row__name">Клюев Александр Викторович</span>
+              <span class="driver-row__role">Водитель-экспедитор категории «СЕ»</span>
+              <span class="driver-row__badge"><span class="pulse-dot"></span> ШТАТ</span>
+            </li>
+            <li class="driver-row">
+              <span class="driver-row__num">04</span>
+              <span class="driver-row__name">Шкатов Сергей Викторович</span>
+              <span class="driver-row__role">Водитель-экспедитор категории «СЕ»</span>
+              <span class="driver-row__badge"><span class="pulse-dot"></span> ШТАТ</span>
+            </li>
+            <li class="driver-row">
+              <span class="driver-row__num">05</span>
+              <span class="driver-row__name">Ряженов Владимир Михайлович</span>
+              <span class="driver-row__role">Водитель-экспедитор категории «СЕ»</span>
+              <span class="driver-row__badge"><span class="pulse-dot"></span> ШТАТ</span>
+            </li>
+            <li class="driver-row">
+              <span class="driver-row__num">06</span>
+              <span class="driver-row__name">Зубенко Сергей Владимирович</span>
+              <span class="driver-row__role">Водитель-экспедитор категории «СЕ»</span>
+              <span class="driver-row__badge"><span class="pulse-dot"></span> ШТАТ</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fleet-subhead reveal">
+        <span class="mono-tag">PARTNER NETWORK // КЛАССЫ ТС</span>
+        <span>Доступные категории собственного и привлеченного транспорта:</span>
+      </div>
+
+      <div class="cards-grid cards-grid--4">
+        <div class="fleet-card reveal">
+          <div class="fleet-card__cap">1.5 – 3 Т</div>
+          <h3>Малотоннажный</h3>
+          <p>Городская и экспресс-доставка, высокая маневренность, пропуск в центральные зоны.</p>
+        </div>
+        <div class="fleet-card reveal">
+          <div class="fleet-card__cap">5 – 10 Т</div>
+          <h3>Среднетоннажный</h3>
+          <p>Тент, изотерм, гидроборт. Оптимально для межгорода и распределительных центров.</p>
+        </div>
+        <div class="fleet-card reveal">
+          <div class="fleet-card__cap">20 Т / 82–92 м³</div>
+          <h3>Еврофуры и шторы</h3>
+          <p>Верхняя, боковая и задняя растентовка. Базовый стандарт магистральных маршрутов по РФ.</p>
+        </div>
+        <div class="fleet-card reveal">
+          <div class="fleet-card__cap">CUSTOM</div>
+          <h3>Спецрешения</h3>
+          <p>Рефрижераторы, бортовые площадки, сцепки и техника под нестандартные проекты.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Преимущества -->
+  <section class="section" id="advantages">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">SYSTEM // ПРЕИМУЩЕСТВА</span>
+        <h2 class="section__title">Технологичный подход к логистике</h2>
+      </div>
+
+      <div class="adv-grid">
+        <div class="adv-item reveal">
+          <div class="adv-item__num">01</div>
+          <div>
+            <h3>Гибридный автопарк без дефицита машин</h3>
+            <p>Собственные тягачи + проверенная сеть партнеров позволяют закрывать пиковые отгрузки в короткие сроки.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal">
+          <div class="adv-item__num">02</div>
+          <div>
+            <h3>Цифровой документооборот (ЭДО и ЭТРН)</h3>
+            <p>Электронные транспортные накладные, быстрый обмен УПД и актами — прозрачность для вашей бухгалтерии.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal">
+          <div class="adv-item__num">03</div>
+          <div>
+            <h3>Прямая линия с руководством</h3>
+            <p>Любые нестандартные задачи на линии решаются напрямую с руководством компании без лишних звеньев.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal">
+          <div class="adv-item__num">04</div>
+          <div>
+            <h3>Непрерывный трекинг рейса</h3>
+            <p>Контроль статуса погрузки, движения по маршруту и выгрузки в режиме реального времени.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Этапы работы -->
+  <section class="section section--alt" id="workflow">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">PIPELINE // ПРОЦЕСС</span>
+        <h2 class="section__title">Алгоритм запуска перевозки</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step__circle">01</div>
+          <h3>Запрос и тариф</h3>
+          <p>Передаете маршрут и параметры груза — получаете точный расчет стоимости.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__circle">02</div>
+          <h3>Назначение ТС</h3>
+          <p>Закрепляем заявку, направляем данные водителя и автомобиля под слот погрузки.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__circle">03</div>
+          <h3>Маршрут и ЭТРН</h3>
+          <p>Оформляем электронную накладную, контролируем доставку до точки выгрузки.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__circle">04</div>
+          <h3>Закрытие по ЭДО</h3>
+          <p>Оперативно подписываем закрывающие документы и завершаем расчеты.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подробная форма расчета -->
+  <section class="section calc-section" id="calc">
+    <div class="container">
+      <div class="calc-box hud-panel reveal">
+        <div class="hud-corner hud-corner--tl"></div>
+        <div class="hud-corner hud-corner--tr"></div>
+        <div class="hud-corner hud-corner--bl"></div>
+        <div class="hud-corner hud-corner--br"></div>
+
+        <div class="calc-box__info">
+          <span class="section__tag">DISPATCH // ЗАЯВКА</span>
+          <h2 class="section__title">Рассчитать стоимость рейса</h2>
+          <p>Заполните параметры перевозки — подготовим ставку и подтвердим наличие свободного транспорта.</p>
+          <ul class="calc-list">
+            <li>Работаем с юридическими лицами и ИП по всей РФ</li>
+            <li>Оперативная обратная связь по телефону, e-mail или в MAX</li>
+            <li>Гибкие условия под разовые и регулярные рейсы</li>
+          </ul>
+        </div>
+
+        <form class="calc-form" id="mainForm">
+          <div class="field-row">
+            <label class="field">
+              <span>Город погрузки *</span>
+              <input type="text" name="from" placeholder="Воронеж" required />
+            </label>
+            <label class="field">
+              <span>Город выгрузки *</span>
+              <input type="text" name="to" placeholder="Санкт-Петербург" required />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Тип транспорта</span>
+              <select name="truckType">
+                <option value="Еврофура (тент 20 т)">Еврофура (тент 20 т)</option>
+                <option value="Рефрижератор">Рефрижератор</option>
+                <option value="5-10 тонн">5–10 тонн</option>
+                <option value="1,5-3 тонны">1,5–3 тонны</option>
+                <option value="Другое">Другое / нужна консультация</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Вес и характер груза *</span>
+              <input type="text" name="cargo" placeholder="20 т, оборудование" required />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Имя / Компания *</span>
+              <input type="text" name="name" placeholder="Иван, ООО «Компания»" required />
+            </label>
+            <label class="field">
+              <span>Телефон или MAX *</span>
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Комментарий</span>
+            <textarea name="comment" rows="3" placeholder="Желаемая дата погрузки, особенности погрузки/выгрузки"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--full">Отправить заявку в диспетчерскую</button>
+          <p class="form-note" id="mainFormNote"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="section section--alt" id="contacts">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">TERMINAL // КОНТАКТЫ</span>
+        <h2 class="section__title">Прямые каналы связи</h2>
+        <p class="section__desc">ООО «Стар-Ко» — оперативное взаимодействие без лишних задержек.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-card hud-panel reveal">
+          <div class="contact-card__label">ГЕНЕРАЛЬНЫЙ ДИРЕКТОР</div>
+          <div class="contact-card__value">Рябинин Сергей Юрьевич</div>
+          <div class="contact-card__sub">Стратегическое партнерство, договоры, ключевые проекты</div>
+          <a href="mailto:s.ryabinin@star-co.ltd" class="contact-card__link">s.ryabinin@star-co.ltd →</a>
+        </div>
+
+        <div class="contact-card hud-panel reveal">
+          <div class="contact-card__label">ТЕЛЕФОН И МЕССЕНДЖЕР MAX</div>
+          <div class="contact-card__value">
+            <a href="tel:+79515541238">89515541238</a>
+          </div>
+          <div class="contact-card__sub">Сергей — звонки и оперативные сообщения в MAX</div>
+          <span class="pill">MAX ONLINE</span>
+        </div>
+
+        <div class="contact-card hud-panel reveal">
+          <div class="contact-card__label">ДИСПЕТЧЕРСКАЯ И ЭДО</div>
+          <div class="contact-card__value">
+            <a href="mailto:info@star-co.ltd">info@star-co.ltd</a>
+          </div>
+          <div class="contact-card__sub">Прием заявок на перевозки, акты сверки и документы</div>
+          <a href="mailto:info@star-co.ltd?subject=Заявка%20на%20перевозку" class="contact-card__link">Отправить заявку →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="logo.svg" alt="STARCO" class="footer__logo" />
+        <p>© <span id="year">2026</span> ООО «Стар-Ко». Грузоперевозки по всей России.</p>
+      </div>
+      <div class="footer__links">
+        <a href="mailto:info@star-co.ltd">info@star-co.ltd</a>
+        <a href="mailto:s.ryabinin@star-co.ltd">s.ryabinin@star-co.ltd</a>
+        <a href="tel:+79515541238">89515541238</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

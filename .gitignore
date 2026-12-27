@@ -1,0 +1,23 @@
+# Служебные файлы ОС
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Редакторы
+.vscode/
+.idea/
+*.swp
+
+# Логи и временные файлы
+*.log
+*.tmp
+
+# Зависимости и сборка
+node_modules/
+dist/
+build/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
