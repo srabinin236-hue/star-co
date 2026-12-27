@@ -71,13 +71,30 @@ a {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
   background-color: var(--bg);
+}
+
+/* размытая подложка заполняет края на любом соотношении сторон */
+.bg-photo::before {
+  content: "";
+  position: absolute;
+  inset: -60px;
+  background: url("bg-photo.jpg") center center / cover no-repeat;
+  filter: blur(30px) brightness(0.4) saturate(0.85);
+}
+
+/* кадр всегда виден целиком — машина не обрезается ни на одном экране */
+.bg-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image:
-    linear-gradient(180deg, rgba(5, 9, 20, 0.8) 0%, rgba(5, 9, 20, 0.68) 45%, rgba(5, 9, 20, 0.9) 100%),
+    linear-gradient(180deg, rgba(5, 9, 20, 0.72) 0%, rgba(5, 9, 20, 0.5) 45%, rgba(5, 9, 20, 0.86) 100%),
     url("bg-photo.jpg");
   background-repeat: no-repeat, no-repeat;
   background-position: center center, center center;
-  background-size: cover, cover;
+  background-size: cover, contain;
 }
 
 .ambient-glow {
