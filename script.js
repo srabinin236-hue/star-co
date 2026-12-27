@@ -14,33 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Переключение вкладок Автопарка (Тягачи / Полуприцепы / Водители)
-  const fleetTabs = document.querySelectorAll(".fleet-tab");
-  const fleetPanes = document.querySelectorAll(".fleet-pane");
-
-  function activateFleetTab(tabName) {
-    fleetTabs.forEach((btn) => {
-      const active = btn.dataset.tab === tabName;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    fleetPanes.forEach((pane) => {
-      pane.classList.toggle("is-active", pane.id === `tab-${tabName}`);
-    });
-  }
-
-  fleetTabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activateFleetTab(btn.dataset.tab);
-    });
-  });
-
-  document.querySelectorAll("[data-open-tab]").forEach((link) => {
-    link.addEventListener("click", () => {
-      activateFleetTab(link.dataset.openTab);
-    });
-  });
-
   // Плавное появление блоков при прокрутке
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
