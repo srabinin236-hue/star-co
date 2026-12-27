@@ -41,12 +41,14 @@
           <strong> Рабочая панель логиста</strong>
         </div>
         <div class="work-toolbar__actions">
+          <input type="search" id="workSearch" class="work-search" placeholder="Поиск: марка, госномер, водитель" aria-label="Поиск по марке, госномеру или водителю" autocomplete="off" />
           <button class="btn btn--glass btn--sm" type="button" id="clearAll">Очистить все</button>
           <button class="btn btn--primary btn--sm" type="button" id="saveAll">Сохранить изменения</button>
         </div>
       </div>
 
       <div class="work-grid" id="workGrid"></div>
+      <p class="work-empty" id="workEmpty" hidden>Машины не найдены</p>
       <datalist id="truckOptions"></datalist>
       <datalist id="driverOptions"></datalist>
       <datalist id="trailerOptions"></datalist>

@@ -32,6 +32,8 @@ const archiveCount = document.getElementById("archiveCount");
 const driverOptions = document.getElementById("driverOptions");
 const truckOptions = document.getElementById("truckOptions");
 const trailerOptions = document.getElementById("trailerOptions");
+const searchInput = document.getElementById("workSearch");
+const workEmpty = document.getElementById("workEmpty");
 
 truckOptions.innerHTML = trucks.map((truck) => `<option value="${truck.model} — ${truck.plate}"></option>`).join("");
 driverOptions.innerHTML = drivers.map((driver) => `<option value="${driver}"></option>`).join("");
@@ -133,10 +135,9 @@ function render() {
     const stage = currentTask.trim() ? (item.stage || "created") : "no-load";
     const hasNext = Boolean(nextTask.trim());
     return `
-      <details class="work-card hud-panel">
+      <details class="work-card hud-panel" data-search="${`${truck.model} ${truck.plate} ${driverName}`.toLocaleLowerCase("ru-RU")}">
         <div class="hud-corner hud-corner--tl"></div><div class="hud-corner hud-corner--tr"></div>
         <summary class="work-card__summary">
-          <span class="work-card__unit">UNIT 0${index + 1}</span>
           <span class="work-card__model">${truck.model}</span>
           <span class="work-card__plate">${truck.plate}</span>
           <span class="work-card__driver"><span class="work-card__driver-label">ВОДИТЕЛЬ</span>${driverName}</span>
@@ -156,6 +157,20 @@ function render() {
         </div>
       </details>`;
   }).join("");
+  applySearch();
+}
+
+function applySearch() {
+  const query = (searchInput?.value || "").trim().toLocaleLowerCase("ru-RU");
+  const terms = query.split(/\s+/).filter(Boolean);
+  let visible = 0;
+  grid.querySelectorAll(".work-card").forEach((card) => {
+    const haystack = card.dataset.search || "";
+    const match = terms.every((term) => haystack.includes(term));
+    card.hidden = !match;
+    if (match) visible += 1;
+  });
+  if (workEmpty) workEmpty.hidden = visible !== 0;
 }
 
 function collectState() {
@@ -225,6 +240,7 @@ function completeCurrentTask(truckId, state) {
 }
 
 document.getElementById("saveAll").addEventListener("click", save);
+searchInput?.addEventListener("input", applySearch);
 document.getElementById("clearAll").addEventListener("click", () => {
   if (confirm("Очистить все задания и закрепления?")) {
     localStorage.removeItem(storageKey);
@@ -261,6 +277,14 @@ document.addEventListener("input", (event) => {
   const value = event.target.value.trim().toLocaleLowerCase("ru-RU");
   const match = drivers.find((driver) => driver.toLocaleLowerCase("ru-RU") === value);
   if (match) event.target.value = match;
+
+  const card = event.target.closest(".work-card");
+  if (card) {
+    const model = card.querySelector(".work-card__model")?.textContent || "";
+    const plate = card.querySelector(".work-card__plate")?.textContent || "";
+    const driver = event.target.value.trim() || "Водитель не закреплен";
+    card.dataset.search = `${model} ${plate} ${driver}`.toLocaleLowerCase("ru-RU");
+  }
 });
 
 document.addEventListener("input", (event) => {

@@ -1015,6 +1015,40 @@ a {
 .work-toolbar__actions {
   display: flex;
   gap: 10px;
+  align-items: center;
+}
+
+.work-search {
+  min-width: 280px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 165, 255, 0.24);
+  background: rgba(5, 9, 20, 0.8);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.work-search::placeholder {
+  color: rgba(147, 166, 200, 0.65);
+}
+
+.work-search:focus {
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.work-empty {
+  padding: 26px;
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  border: 1px dashed rgba(120, 165, 255, 0.24);
+  border-radius: 12px;
 }
 
 .work-grid {
@@ -1037,7 +1071,7 @@ a {
 
 .work-card__summary {
   display: grid;
-  grid-template-columns: 72px minmax(150px, 0.8fr) minmax(150px, auto) minmax(200px, 1fr) auto auto auto;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(150px, auto) minmax(200px, 1fr) auto auto auto;
   align-items: center;
   gap: 14px;
   min-height: 58px;
@@ -1219,13 +1253,6 @@ a {
 
 .work-card__identity {
   min-width: 0;
-}
-
-.work-card__unit {
-  font-family: "JetBrains Mono", monospace;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
 }
 
 .work-card h2 {
@@ -1792,11 +1819,21 @@ a {
     padding-right: 12px;
   }
 
-  .work-card__unit,
   .work-card__model,
   .work-card__plate,
   .work-card__driver {
     grid-column: 1;
+  }
+
+  .work-search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .work-toolbar__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
   }
 
   .work-card__stage {
