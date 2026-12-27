@@ -367,6 +367,8 @@ function completeCurrentTask(truckId, state) {
   };
 }
 
+searchInput?.addEventListener("input", applySearch);
+
 document.getElementById("clearAll").addEventListener("click", () => {
   if (confirm("Очистить все задания и закрепления?")) {
     localStorage.removeItem(storageKey);
