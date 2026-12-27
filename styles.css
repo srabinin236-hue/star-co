@@ -66,6 +66,18 @@ a {
   mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.95), transparent 85%);
 }
 
+.bg-logo {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("logo-bg.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: min(72vw, 900px) auto;
+  opacity: 0.06;
+}
+
 .ambient-glow {
   position: fixed;
   width: 620px;
