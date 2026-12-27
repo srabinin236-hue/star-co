@@ -74,8 +74,8 @@ a {
   background-image: url("logo-bg.png");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: min(72vw, 900px) auto;
-  opacity: 0.06;
+  background-size: 100% auto;
+  opacity: 0.09;
 }
 
 .ambient-glow {
