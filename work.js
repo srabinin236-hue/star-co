@@ -275,6 +275,29 @@ document.getElementById("clearAll").addEventListener("click", () => {
 /* ---------- Логисты ---------- */
 const logistStorageKey = "starco-logists-v1";
 
+const defaultLogists = [
+  {
+    id: "logist-default-1",
+    name: "Рябинин Сергей Юрьевич",
+    email: "s.ryabinin@star-co.ltd",
+    phone: "+7 951 554-12-38",
+    active: true,
+  },
+  {
+    id: "logist-default-2",
+    name: "Логист Стар-Ко",
+    email: "info@star-co.ltd",
+    phone: "+7 951 554-12-38",
+    active: true,
+  },
+];
+
+function seedLogists() {
+  if (localStorage.getItem(logistStorageKey) === null) {
+    saveLogists(defaultLogists.map((item) => ({ ...item })));
+  }
+}
+
 function loadLogists() {
   try {
     const list = JSON.parse(localStorage.getItem(logistStorageKey));
@@ -291,7 +314,9 @@ function saveLogists(list) {
 const logistNameById = (id) => {
   const logist = loadLogists().find((item) => item.id === id);
   return logist ? logist.name : "";
-};function renderLogists() {
+};
+
+function renderLogists() {
   if (!logistList) return;
   const list = loadLogists();
   logistCount.textContent = `${list.length} ${list.length === 1 ? "ЛОГИСТ" : "ЛОГИСТОВ"}`;
@@ -429,6 +454,7 @@ document.getElementById("todayDate").textContent = new Date().toLocaleDateString
   weekday: "long", day: "numeric", month: "long", year: "numeric"
 });
 
+seedLogists();
 render();
 renderArchive();
 renderLogists();
