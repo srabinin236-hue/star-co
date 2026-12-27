@@ -1098,7 +1098,7 @@ a {
 
 .work-card__summary {
   display: grid;
-  grid-template-columns: minmax(140px, 0.7fr) minmax(150px, auto) minmax(180px, 0.9fr) minmax(150px, 0.8fr) auto minmax(118px, auto) auto;
+  grid-template-columns: minmax(130px, 0.65fr) minmax(150px, auto) minmax(160px, 0.85fr) minmax(140px, 0.75fr) auto minmax(130px, auto) auto;
   align-items: center;
   gap: 14px;
   min-height: 58px;
@@ -1167,8 +1167,11 @@ a {
 .work-card__stage {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 7px 10px;
+  width: 130px;
+  height: 50px;
+  padding: 0 8px;
   border-radius: 7px;
   border: 1px solid rgba(147, 166, 200, 0.35);
   color: var(--text-muted);
@@ -1176,6 +1179,8 @@ a {
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .work-card__stage .pulse-dot {
@@ -1186,8 +1191,12 @@ a {
 .work-card__next {
   display: inline-flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 2px;
-  padding: 6px 11px;
+  width: 130px;
+  height: 50px;
+  padding: 0 8px;
   border-radius: 7px;
   border: 1px solid rgba(147, 166, 200, 0.28);
   font-family: "Exo 2", sans-serif;
@@ -1195,6 +1204,7 @@ a {
   font-weight: 700;
   white-space: nowrap;
   text-align: center;
+  box-sizing: border-box;
 }
 
 .work-card__next-label {
@@ -2145,11 +2155,13 @@ a {
 
   .work-card__stage {
     grid-column: 1;
+    width: 100%;
   }
 
   .work-card__next {
     grid-column: 1;
     align-self: start;
+    width: 100%;
   }
 
   .work-card__toggle {
