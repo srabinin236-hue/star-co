@@ -52,6 +52,37 @@
       <datalist id="truckOptions"></datalist>
       <datalist id="driverOptions"></datalist>
       <datalist id="trailerOptions"></datalist>
+      <section class="logists-section hud-panel">
+        <div class="hud-corner hud-corner--tl"></div><div class="hud-corner hud-corner--tr"></div>
+        <div class="logists-header">
+          <div>
+            <span class="section__tag">TEAM // LOGISTICS</span>
+            <h2>Логисты</h2>
+            <p>Действующие сотрудники логистики и их контакты.</p>
+          </div>
+          <div class="logists-header__actions">
+            <span class="mono-tag" id="logistCount">0 ЛОГИСТОВ</span>
+            <button class="btn btn--primary btn--sm" type="button" id="addLogist">Добавить логиста</button>
+          </div>
+        </div>
+
+        <form class="logist-form" id="logistForm" hidden>
+          <input type="hidden" id="logistId" />
+          <div class="logist-form__grid">
+            <label class="field"><span>ФИО</span><input type="text" id="logistName" placeholder="Иванов Иван Иванович" required autocomplete="off" /></label>
+            <label class="field"><span>E-mail</span><input type="email" id="logistEmail" placeholder="name@star-co.ltd" required autocomplete="off" /></label>
+            <label class="field"><span>Телефон</span><input type="tel" id="logistPhone" placeholder="+7 900 000-00-00" required autocomplete="off" /></label>
+          </div>
+          <div class="logist-form__actions">
+            <button class="btn btn--primary btn--sm" type="submit" id="logistSubmit">Добавить</button>
+            <button class="btn btn--glass btn--sm" type="button" id="logistCancel">Отмена</button>
+            <span class="logist-form__error" id="logistError" hidden></span>
+          </div>
+        </form>
+
+        <div class="logist-list" id="logistList"></div>
+      </section>
+
       <section class="archive-section hud-panel">
         <div class="hud-corner hud-corner--tl"></div><div class="hud-corner hud-corner--tr"></div>
         <div class="archive-header">

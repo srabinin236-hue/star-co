@@ -34,6 +34,15 @@ const truckOptions = document.getElementById("truckOptions");
 const trailerOptions = document.getElementById("trailerOptions");
 const searchInput = document.getElementById("workSearch");
 const workEmpty = document.getElementById("workEmpty");
+const logistList = document.getElementById("logistList");
+const logistCount = document.getElementById("logistCount");
+const logistForm = document.getElementById("logistForm");
+const logistId = document.getElementById("logistId");
+const logistName = document.getElementById("logistName");
+const logistEmail = document.getElementById("logistEmail");
+const logistPhone = document.getElementById("logistPhone");
+const logistSubmit = document.getElementById("logistSubmit");
+const logistError = document.getElementById("logistError");
 
 truckOptions.innerHTML = trucks.map((truck) => `<option value="${truck.model} — ${truck.plate}"></option>`).join("");
 driverOptions.innerHTML = drivers.map((driver) => `<option value="${driver}"></option>`).join("");
@@ -50,6 +59,16 @@ const optionMarkup = (items, emptyText, selected = "") =>
     const label = typeof item === "string" ? item : `${item.model} — ${item.plate}`;
     return `<option value="${value}" ${value === selected ? "selected" : ""}>${label}</option>`;
   }).join("");
+
+const logistMarkup = (selected = "") => {
+  const list = loadLogists().filter((logist) => logist.active !== false);
+  if (!list.length) {
+    return `<option value="">Сначала добавьте логиста в разделе «Логисты»</option>`;
+  }
+  return `<option value="">Не назначен</option>` + list.map((logist) =>
+    `<option value="${logist.id}" ${logist.id === selected ? "selected" : ""}>${logist.name}</option>`
+  ).join("");
+};
 
 const stageMarkup = (selected = "") => {
   const stages = [
@@ -141,6 +160,7 @@ function render() {
           <span class="work-card__model">${truck.model}</span>
           <span class="work-card__plate">${truck.plate}</span>
           <span class="work-card__driver"><span class="work-card__driver-label">ВОДИТЕЛЬ</span>${driverName}</span>
+          <span class="work-card__logist ${item.logist ? "" : "work-card__logist--none"}"><span class="work-card__logist-label">ЛОГИСТ</span>${logistNameById(item.logist) || "Не назначен"}</span>
           <span class="work-card__stage work-card__stage--${stage}"><span class="pulse-dot"></span>${stageLabels[stage] || "На погрузке"}</span>
           <span class="work-card__next ${hasNext ? "work-card__next--yes" : "work-card__next--no"}"><span class="work-card__next-label">ОБРАТНЫЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}</span>
           <span class="work-card__toggle">Открыть</span>
@@ -151,6 +171,7 @@ function render() {
           <label class="field"><span>Полуприцеп</span><input type="text" list="trailerOptions" data-id="${truck.id}" data-field="trailer" value="${trailerLabel(item.trailer)}" placeholder="Выберите или введите номер" autocomplete="off" /></label>
           <label class="field driver-field"><span>Водитель</span><input class="driver-input" type="text" list="driverOptions" data-id="${truck.id}" data-field="driver" value="${item.driver || ""}" placeholder="Выберите или введите часть фамилии" autocomplete="off" /></label>
           </div>
+          <label class="field"><span>Ответственный логист</span><select class="logist-select" data-id="${truck.id}" data-field="logist" ${currentTask.trim() ? "" : "disabled"}>${logistMarkup(item.logist)}</select></label>
           <label class="field"><span>Стадия текущего задания</span><select class="stage-select" data-id="${truck.id}" data-field="stage" ${currentTask.trim() ? "" : "disabled"}>${stageMarkup(stage)}</select></label>
           <label class="field task-line"><span>Текущее задание</span><textarea data-id="${truck.id}" data-field="current" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${currentTask}</textarea></label>
           <label class="field task-line"><span>Следующее задание</span><textarea data-id="${truck.id}" data-field="next" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${nextTask}</textarea></label>
@@ -225,6 +246,7 @@ function completeCurrentTask(truckId, state) {
     truckPlate: truck.plate,
     driver: item.driver || "",
     trailer: item.trailer || "",
+    logist: item.logist || "",
     completedAt: new Date().toLocaleString("ru-RU"),
     task: taskSummary(item),
   });
@@ -233,6 +255,7 @@ function completeCurrentTask(truckId, state) {
   state[truckId] = {
     trailer: item.trailer || "",
     driver: item.driver || "",
+    logist: item.logist || "",
     current: item.next || "",
     next: "",
     stage: item.next?.trim() ? "created" : "no-load",
@@ -249,14 +272,178 @@ document.getElementById("clearAll").addEventListener("click", () => {
   }
 });
 
+/* ---------- Логисты ---------- */
+const logistStorageKey = "starco-logists-v1";
+
+function loadLogists() {
+  try {
+    const list = JSON.parse(localStorage.getItem(logistStorageKey));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLogists(list) {
+  localStorage.setItem(logistStorageKey, JSON.stringify(list));
+}
+
+const logistNameById = (id) => {
+  const logist = loadLogists().find((item) => item.id === id);
+  return logist ? logist.name : "";
+};function renderLogists() {
+  if (!logistList) return;
+  const list = loadLogists();
+  logistCount.textContent = `${list.length} ${list.length === 1 ? "ЛОГИСТ" : "ЛОГИСТОВ"}`;
+
+  if (!list.length) {
+    logistList.innerHTML = `<div class="logist-empty">Список логистов пуст. Добавьте первого сотрудника.</div>`;
+    return;
+  }
+
+  logistList.innerHTML = list.map((logist) => `
+    <div class="logist-item ${logist.active === false ? "logist-item--off" : ""}">
+      <div class="logist-item__main">
+        <span class="logist-item__name">${logist.name}</span>
+        <span class="logist-item__meta">
+          <a href="mailto:${logist.email}">${logist.email}</a>
+          <span class="logist-item__sep">·</span>
+          <a href="tel:${logist.phone.replace(/[^+\d]/g, "")}">${logist.phone}</a>
+        </span>
+      </div>
+      <span class="logist-item__status">${logist.active === false ? "Не активен" : "Действующий"}</span>
+      <div class="logist-item__actions">
+        <button class="btn btn--glass btn--xs" type="button" data-edit="${logist.id}">Изменить</button>
+        <button class="btn btn--glass btn--xs" type="button" data-toggle="${logist.id}">${logist.active === false ? "Вернуть" : "Отключить"}</button>
+        <button class="btn btn--glass btn--xs" type="button" data-remove="${logist.id}">Удалить</button>
+      </div>
+    </div>`).join("");
+}
+
+function showLogistForm(logist = null) {
+  logistForm.hidden = false;
+  logistError.hidden = true;
+  logistId.value = logist?.id || "";
+  logistName.value = logist?.name || "";
+  logistEmail.value = logist?.email || "";
+  logistPhone.value = logist?.phone || "";
+  logistSubmit.textContent = logist ? "Сохранить" : "Добавить";
+  logistName.focus();
+}
+
+function hideLogistForm() {
+  logistForm.hidden = true;
+  logistForm.reset();
+  logistId.value = "";
+  logistError.hidden = true;
+}
+
+document.getElementById("addLogist")?.addEventListener("click", () => {
+  if (!logistForm.hidden && !logistId.value) {
+    hideLogistForm();
+    return;
+  }
+  showLogistForm();
+});
+
+document.getElementById("logistCancel")?.addEventListener("click", hideLogistForm);
+
+logistForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = logistName.value.trim();
+  const email = logistEmail.value.trim();
+  const phone = logistPhone.value.trim();
+
+  if (!name || !email || !phone) {
+    logistError.textContent = "Заполните ФИО, e-mail и телефон";
+    logistError.hidden = false;
+    return;
+  }
+
+  const list = loadLogists();
+  const editingId = logistId.value;
+  const duplicate = list.find((item) => item.email.toLowerCase() === email.toLowerCase() && item.id !== editingId);
+  if (duplicate) {
+    logistError.textContent = "Логист с таким e-mail уже есть в списке";
+    logistError.hidden = false;
+    return;
+  }
+
+  if (editingId) {
+    const logist = list.find((item) => item.id === editingId);
+    if (logist) Object.assign(logist, { name, email, phone });
+  } else {
+    list.push({
+      id: `logist-${Date.now()}`,
+      name,
+      email,
+      phone,
+      active: true,
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  saveLogists(list);
+  hideLogistForm();
+  renderLogists();
+  render();
+  saveNote.textContent = editingId ? "Данные логиста обновлены" : `Логист ${name} добавлен`;
+  setTimeout(() => { saveNote.textContent = ""; }, 4000);
+});
+
+logistList?.addEventListener("click", (event) => {
+  const editId = event.target.dataset.edit;
+  const toggleId = event.target.dataset.toggle;
+  const removeId = event.target.dataset.remove;
+
+  if (editId) {
+    const logist = loadLogists().find((item) => item.id === editId);
+    if (logist) showLogistForm(logist);
+    return;
+  }
+
+  if (toggleId) {
+    const list = loadLogists();
+    const logist = list.find((item) => item.id === toggleId);
+    if (logist) {
+      logist.active = logist.active === false;
+      saveLogists(list);
+      renderLogists();
+      render();
+    }
+    return;
+  }
+
+  if (removeId) {
+    const list = loadLogists();
+    const logist = list.find((item) => item.id === removeId);
+    if (logist && confirm(`Удалить логиста ${logist.name}?`)) {
+      saveLogists(list.filter((item) => item.id !== removeId));
+      renderLogists();
+      render();
+    }
+  }
+});
+
 document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ru-RU", {
   weekday: "long", day: "numeric", month: "long", year: "numeric"
 });
 
 render();
 renderArchive();
+renderLogists();
 
 document.addEventListener("change", (event) => {
+  if (event.target.matches(".logist-select")) {
+    const card = event.target.closest(".work-card");
+    const badge = card?.querySelector(".work-card__logist");
+    const item = loadLogists().find((logist) => logist.id === event.target.value);
+    if (badge) {
+      badge.classList.toggle("work-card__logist--none", !item);
+      badge.innerHTML = `<span class="work-card__logist-label">ЛОГИСТ</span>${item ? item.name : "Не назначен"}`;
+    }
+    return;
+  }
   if (!event.target.matches(".stage-select")) return;
   const card = event.target.closest(".work-card");
   const currentTask = card?.querySelector('[data-field="current"]')?.value.trim();
@@ -301,15 +488,23 @@ document.addEventListener("input", (event) => {
   if (!event.target.matches('[data-field="current"]')) return;
   const card = event.target.closest(".work-card");
   const stageSelect = card?.querySelector(".stage-select");
+  const logistSelect = card?.querySelector(".logist-select");
   const hasTask = Boolean(event.target.value.trim());
   if (!stageSelect) return;
 
   stageSelect.disabled = !hasTask;
+  if (logistSelect) logistSelect.disabled = !hasTask;
   if (!hasTask) {
     stageSelect.value = "no-load";
+    if (logistSelect) logistSelect.value = "";
     const stageBadge = card.querySelector(".work-card__stage");
     stageBadge.className = "work-card__stage work-card__stage--no-load";
     stageBadge.innerHTML = `<span class="pulse-dot"></span>${stageLabels["no-load"]}`;
+    const logistBadge = card.querySelector(".work-card__logist");
+    if (logistBadge) {
+      logistBadge.className = "work-card__logist work-card__logist--none";
+      logistBadge.innerHTML = `<span class="work-card__logist-label">ЛОГИСТ</span>Не назначен`;
+    }
   } else if (stageSelect.value === "no-load") {
     stageSelect.value = "created";
     const stageBadge = card.querySelector(".work-card__stage");

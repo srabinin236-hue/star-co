@@ -1071,7 +1071,7 @@ a {
 
 .work-card__summary {
   display: grid;
-  grid-template-columns: minmax(150px, 0.8fr) minmax(150px, auto) minmax(200px, 1fr) auto auto auto;
+  grid-template-columns: minmax(140px, 0.7fr) minmax(150px, auto) minmax(180px, 0.9fr) minmax(150px, 0.8fr) auto auto auto;
   align-items: center;
   gap: 14px;
   min-height: 58px;
@@ -1113,6 +1113,28 @@ a {
   font-family: "JetBrains Mono", monospace;
   font-size: 9px;
   letter-spacing: 0.08em;
+}
+
+.work-card__logist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.work-card__logist-label {
+  color: var(--cyan);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.work-card__logist--none {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .work-card__stage {
@@ -1378,6 +1400,155 @@ a {
 .archive-section {
   margin-top: 28px;
   padding: 24px;
+}
+
+/* Logists */
+.logists-section {
+  margin-top: 28px;
+  padding: 24px;
+}
+
+.logists-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logists-header h2 {
+  margin: 3px 0 0;
+  font-size: 22px;
+}
+
+.logists-header p {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.logists-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logist-form {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.logist-form__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1fr;
+  gap: 12px;
+}
+
+.logist-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.logist-form__error {
+  color: #f87171;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+}
+
+.btn--xs {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.logist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.logist-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 15px;
+  border: 1px solid rgba(120, 165, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(5, 9, 20, 0.58);
+}
+
+.logist-item--off {
+  opacity: 0.55;
+}
+
+.logist-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.logist-item__name {
+  font-family: "Exo 2", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.logist-item__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.logist-item__meta a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.logist-item__meta a:hover {
+  text-decoration: underline;
+}
+
+.logist-item__sep {
+  color: rgba(147, 166, 200, 0.5);
+}
+
+.logist-item__status {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #d5ed9b;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logist-item--off .logist-item__status {
+  border-color: rgba(147, 166, 200, 0.35);
+  color: var(--text-muted);
+}
+
+.logist-item__actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.logist-empty {
+  padding: 18px 0 4px;
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
 .archive-header {
@@ -1797,6 +1968,34 @@ a {
     flex-direction: column;
   }
 
+  .logists-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logists-header__actions {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .logist-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logist-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .logist-item__status {
+    justify-self: start;
+  }
+
+  .logist-item__actions {
+    width: 100%;
+  }
+
   .archive-item summary {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
@@ -1821,7 +2020,8 @@ a {
 
   .work-card__model,
   .work-card__plate,
-  .work-card__driver {
+  .work-card__driver,
+  .work-card__logist {
     grid-column: 1;
   }
 
