@@ -36,7 +36,6 @@
           89515541238
         </a>
         <a href="work.html" class="btn btn--glass btn--sm">СТ</a>
-        <a href="#calc" class="btn btn--primary btn--sm">Рассчитать рейс</a>
         <button class="burger" id="burger" aria-label="Открыть меню">
           <span></span><span></span><span></span>
         </button>
@@ -202,78 +201,6 @@
           <h3>Закрытие по ЭДО</h3>
           <p>Оперативно подписываем закрывающие документы и завершаем расчеты.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Подробная форма расчета -->
-  <section class="section calc-section" id="calc">
-    <div class="container">
-      <div class="calc-box hud-panel reveal">
-        <div class="hud-corner hud-corner--tl"></div>
-        <div class="hud-corner hud-corner--tr"></div>
-        <div class="hud-corner hud-corner--bl"></div>
-        <div class="hud-corner hud-corner--br"></div>
-
-        <div class="calc-box__info">
-          <span class="section__tag">DISPATCH // ЗАЯВКА</span>
-          <h2 class="section__title">Рассчитать стоимость рейса</h2>
-          <p>Заполните параметры перевозки — подготовим ставку и подтвердим наличие свободного транспорта.</p>
-          <ul class="calc-list">
-            <li>Работаем с юридическими лицами и ИП по всей РФ</li>
-            <li>Оперативная обратная связь по телефону, e-mail или в MAX</li>
-            <li>Гибкие условия под разовые и регулярные рейсы</li>
-          </ul>
-        </div>
-
-        <form class="calc-form" id="mainForm">
-          <div class="field-row">
-            <label class="field">
-              <span>Город погрузки *</span>
-              <input type="text" name="from" placeholder="Воронеж" required />
-            </label>
-            <label class="field">
-              <span>Город выгрузки *</span>
-              <input type="text" name="to" placeholder="Санкт-Петербург" required />
-            </label>
-          </div>
-
-          <div class="field-row">
-            <label class="field">
-              <span>Тип транспорта</span>
-              <select name="truckType">
-                <option value="Еврофура (тент 20 т)">Еврофура (тент 20 т)</option>
-                <option value="Рефрижератор">Рефрижератор</option>
-                <option value="5-10 тонн">5–10 тонн</option>
-                <option value="1,5-3 тонны">1,5–3 тонны</option>
-                <option value="Другое">Другое / нужна консультация</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Вес и характер груза *</span>
-              <input type="text" name="cargo" placeholder="20 т, оборудование" required />
-            </label>
-          </div>
-
-          <div class="field-row">
-            <label class="field">
-              <span>Имя / Компания *</span>
-              <input type="text" name="name" placeholder="Иван, ООО «Компания»" required />
-            </label>
-            <label class="field">
-              <span>Телефон или MAX *</span>
-              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
-            </label>
-          </div>
-
-          <label class="field">
-            <span>Комментарий</span>
-            <textarea name="comment" rows="3" placeholder="Желаемая дата погрузки, особенности погрузки/выгрузки"></textarea>
-          </label>
-
-          <button type="submit" class="btn btn--primary btn--lg btn--full">Отправить заявку в диспетчерскую</button>
-          <p class="form-note" id="mainFormNote"></p>
-        </form>
       </div>
     </div>
   </section>
