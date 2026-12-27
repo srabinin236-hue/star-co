@@ -171,7 +171,7 @@ function render() {
           <label class="field"><span>Полуприцеп</span><input type="text" list="trailerOptions" data-id="${truck.id}" data-field="trailer" value="${trailerLabel(item.trailer)}" placeholder="Выберите или введите номер" autocomplete="off" /></label>
           <label class="field driver-field"><span>Водитель</span><input class="driver-input" type="text" list="driverOptions" data-id="${truck.id}" data-field="driver" value="${item.driver || ""}" placeholder="Выберите или введите часть фамилии" autocomplete="off" /></label>
           </div>
-          <label class="field"><span>Ответственный логист</span><select class="logist-select" data-id="${truck.id}" data-field="logist" ${currentTask.trim() ? "" : "disabled"}>${logistMarkup(item.logist)}</select></label>
+          <label class="field"><span>Ответственный логист</span><select class="logist-select" data-id="${truck.id}" data-field="logist">${logistMarkup(item.logist)}</select></label>
           <label class="field"><span>Стадия текущего задания</span><select class="stage-select" data-id="${truck.id}" data-field="stage" ${currentTask.trim() ? "" : "disabled"}>${stageMarkup(stage)}</select></label>
           <label class="field task-line"><span>Текущее задание</span><textarea data-id="${truck.id}" data-field="current" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${currentTask}</textarea></label>
           <label class="field task-line"><span>Следующее задание</span><textarea data-id="${truck.id}" data-field="next" rows="2" placeholder="Адрес загрузки, время, грузоотправитель — адрес выгрузки, время, грузополучатель">${nextTask}</textarea></label>
@@ -514,23 +514,15 @@ document.addEventListener("input", (event) => {
   if (!event.target.matches('[data-field="current"]')) return;
   const card = event.target.closest(".work-card");
   const stageSelect = card?.querySelector(".stage-select");
-  const logistSelect = card?.querySelector(".logist-select");
   const hasTask = Boolean(event.target.value.trim());
   if (!stageSelect) return;
 
   stageSelect.disabled = !hasTask;
-  if (logistSelect) logistSelect.disabled = !hasTask;
   if (!hasTask) {
     stageSelect.value = "no-load";
-    if (logistSelect) logistSelect.value = "";
     const stageBadge = card.querySelector(".work-card__stage");
     stageBadge.className = "work-card__stage work-card__stage--no-load";
     stageBadge.innerHTML = `<span class="pulse-dot"></span>${stageLabels["no-load"]}`;
-    const logistBadge = card.querySelector(".work-card__logist");
-    if (logistBadge) {
-      logistBadge.className = "work-card__logist work-card__logist--none";
-      logistBadge.innerHTML = `<span class="work-card__logist-label">ЛОГИСТ</span>Не назначен`;
-    }
   } else if (stageSelect.value === "no-load") {
     stageSelect.value = "created";
     const stageBadge = card.querySelector(".work-card__stage");
