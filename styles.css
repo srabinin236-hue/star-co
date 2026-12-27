@@ -1216,11 +1216,13 @@ a {
 }
 
 .work-card__next--no {
-  color: var(--text-muted);
+  color: #ff8f8f;
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(248, 113, 113, 0.08);
 }
 
 .work-card__next--no .work-card__next-label {
-  color: rgba(147, 166, 200, 0.6);
+  color: rgba(255, 143, 143, 0.8);
 }
 
 .work-card__stage--created {
