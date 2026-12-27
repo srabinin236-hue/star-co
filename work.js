@@ -84,6 +84,7 @@ const stageMarkup = (selected = "") => {
   const stages = [
     ["no-load", "НЕТ ЗАГРУЗКИ"],
     ["created", "Создано"],
+    ["accepted", "Принял в работу"],
     ["loading", "На погрузке"],
     ["on-route", "В пути"],
     ["unloading", "На выгрузке"],
@@ -97,6 +98,7 @@ const stageMarkup = (selected = "") => {
 const stageLabels = {
   created: "Создано",
   "no-load": "НЕТ ЗАГРУЗКИ",
+  accepted: "Принял в работу",
   loading: "На погрузке",
   "on-route": "В пути",
   unloading: "На выгрузке",

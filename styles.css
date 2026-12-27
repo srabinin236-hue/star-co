@@ -1080,7 +1080,7 @@ a {
 
 .work-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -1237,6 +1237,11 @@ a {
 
 .work-card__stage--created {
   color: var(--text-muted);
+}
+
+.work-card__stage--accepted {
+  color: var(--cyan);
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
 .work-card__stage--no-load {
