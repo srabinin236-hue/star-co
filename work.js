@@ -201,7 +201,7 @@ function render() {
           <span class="work-card__driver"><span class="work-card__driver-label">ВОДИТЕЛЬ</span>${driverName}</span>
           <span class="work-card__logist ${item.logist ? "" : "work-card__logist--none"}"><span class="work-card__logist-label">ЛОГИСТ РЕЙСА</span>${logistNameById(item.logist) || "Не назначен"}</span>
           <span class="work-card__stage work-card__stage--${stage}"><span class="pulse-dot"></span>${stageLabels[stage] || "На погрузке"}</span>
-          <span class="work-card__next ${hasNext ? "work-card__next--yes" : "work-card__next--no"}"><span class="work-card__next-label">ОБРАТНЫЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}</span>
+          <span class="work-card__next ${hasNext ? "work-card__next--yes" : "work-card__next--no"}"><span class="work-card__next-label">СЛЕДУЮЩИЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}</span>
           <span class="work-card__toggle">Открыть</span>
         </summary>
         <div class="work-card__details">
@@ -865,7 +865,7 @@ document.addEventListener("input", (event) => {
   if (!badge) return;
   const hasNext = Boolean(event.target.value.trim());
   badge.className = `work-card__next ${hasNext ? "work-card__next--yes" : "work-card__next--no"}`;
-  badge.innerHTML = `<span class="work-card__next-label">ОБРАТНЫЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}`;
+  badge.innerHTML = `<span class="work-card__next-label">СЛЕДУЮЩИЙ РЕЙС</span>${hasNext ? "Есть" : "Нет"}`;
 });
 
 document.addEventListener("input", (event) => {
