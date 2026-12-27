@@ -368,10 +368,7 @@ a {
 }
 
 .hero__inner {
-  display: grid;
-  grid-template-columns: 1.2fr 0.85fr;
-  gap: 44px;
-  align-items: center;
+  display: block;
 }
 
 .hud-bar {
@@ -405,7 +402,7 @@ a {
   margin: 0 0 30px;
   font-size: 17px;
   color: var(--text-muted);
-  max-width: 590px;
+  max-width: 780px;
 }
 
 .hero__cta {
@@ -447,28 +444,6 @@ a {
   margin-top: 2px;
 }
 
-/* Quick Form Card */
-.hero__card {
-  padding: 28px;
-}
-
-.hero__card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.hero__card-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: "Exo 2", sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-}
-
 /* Ticker Strip */
 .ticker-strip {
   position: relative;
@@ -494,7 +469,6 @@ a {
 }
 
 /* Forms */
-.quick-form,
 .calc-form {
   display: flex;
   flex-direction: column;

@@ -97,6 +97,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  handleFormSubmit("quickForm", "quickFormNote");
   handleFormSubmit("mainForm", "mainFormNote");
 });
