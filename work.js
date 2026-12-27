@@ -15,12 +15,12 @@ const trailers = [
 ];
 
 const defaultDrivers = [
-  { id: "driver-1", name: "Юров Андрей Васильевич", phone: "+7 900 000-00-01", active: true },
-  { id: "driver-2", name: "Замятин Олег Валентинович", phone: "+7 900 000-00-02", active: true },
-  { id: "driver-3", name: "Клюев Александр Викторович", phone: "+7 900 000-00-03", active: true },
-  { id: "driver-4", name: "Шкатов Сергей Викторович", phone: "+7 900 000-00-04", active: true },
-  { id: "driver-5", name: "Ряженов Владимир Михайлович", phone: "+7 900 000-00-05", active: true },
-  { id: "driver-6", name: "Зубенко Сергей Владимирович", phone: "+7 900 000-00-06", active: true },
+  { id: "driver-1", name: "Юров Андрей Васильевич", phone: "+7 910 240-54-71", active: true },
+  { id: "driver-2", name: "Замятин Олег Валентинович", phone: "+7 960 108-77-18", active: true },
+  { id: "driver-3", name: "Клюев Александр Викторович", phone: "+7 905 654-77-74", active: true },
+  { id: "driver-4", name: "Шкатов Сергей Викторович", phone: "+7 915 555-13-08", active: true },
+  { id: "driver-5", name: "Ряженов Владимир Михайлович", phone: "+7 992 056-40-00", active: true },
+  { id: "driver-6", name: "Зубенко Сергей Владимирович", phone: "+7 992 056-40-00", active: true },
 ];
 
 const drivers = defaultDrivers.map((driver) => driver.name);
@@ -455,6 +455,19 @@ function seedDrivers() {
       saveDrivers(existing.map(({ email, ...rest }) => rest));
     }
     localStorage.setItem(migrationKey, "1");
+  }
+  const phoneMigrationKey = "starco-drivers-phones-v2";
+  if (localStorage.getItem(phoneMigrationKey) !== "1") {
+    const existing = loadDrivers();
+    if (Array.isArray(existing) && existing.length) {
+      const byId = new Map(defaultDrivers.map((item) => [item.id, item.phone]));
+      const byName = new Map(defaultDrivers.map((item) => [item.name.toLowerCase(), item.phone]));
+      saveDrivers(existing.map((driver) => {
+        const phone = byId.get(driver.id) || byName.get(String(driver.name || "").toLowerCase());
+        return phone ? { ...driver, phone } : driver;
+      }));
+    }
+    localStorage.setItem(phoneMigrationKey, "1");
   }
   if (localStorage.getItem(driverStorageKey) === null) {
     saveDrivers(defaultDrivers.map((item) => ({ ...item })));
