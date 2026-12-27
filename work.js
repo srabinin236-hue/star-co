@@ -229,6 +229,7 @@ function render() {
           <div class="card-actions">
             <button class="btn btn--primary btn--sm" type="button" data-save="${truck.id}">Сохранить карточку</button>
             <button class="btn btn--glass btn--sm" type="button" data-revert="${truck.id}">Отменить</button>
+            <button class="btn btn--glass btn--sm" type="button" data-collapse="${truck.id}">Свернуть карточку</button>
             <span class="card-actions__note" data-note="${truck.id}"></span>
           </div>
         </div>
@@ -387,6 +388,17 @@ grid.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
     restoreTruck(revertBtn.dataset.revert);
+    return;
+  }
+  const collapseBtn = event.target.closest("[data-collapse]");
+  if (collapseBtn) {
+    event.preventDefault();
+    event.stopPropagation();
+    const card = collapseBtn.closest(".work-card");
+    if (card) {
+      card.open = false;
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 });
 

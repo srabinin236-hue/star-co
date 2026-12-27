@@ -1226,25 +1226,47 @@ a {
 }
 
 .work-card__toggle {
-  padding: 7px 10px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.1);
   color: var(--cyan);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
+  font-family: "Exo 2", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
   white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-.work-card[open] .work-card__toggle::after {
-  content: "свернуть";
+.work-card__summary:hover .work-card__toggle {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.7);
+}
+
+.work-card__toggle::before {
+  content: "⌄";
+  font-size: 15px;
+  line-height: 1;
 }
 
 .work-card[open] .work-card__toggle {
+  color: var(--accent-yellow);
+  border-color: rgba(255, 199, 0, 0.45);
+  background: rgba(255, 199, 0, 0.1);
   font-size: 0;
 }
 
 .work-card[open] .work-card__toggle::after {
-  font-size: 10px;
+  content: "Свернуть";
+  font-size: 13px;
+}
+
+.work-card[open] .work-card__toggle::before {
+  content: "⌃";
+  font-size: 15px;
 }
 
 .work-card__details {
